@@ -333,18 +333,62 @@
   }
   .puzzle-peek.show { opacity: 0.94; }
 
-  /* 7. Polaroid */
-  .polaroid-frame {
-    width: min(320px, 82vw); background: #fcfaf7; padding: 14px 14px 44px; border-radius: 10px;
-    box-shadow: 0 24px 56px rgba(0,0,0,0.55); color: #2c2422; text-align: center;
-    cursor: pointer; transition: transform 0.14s ease; touch-action: none;
+  /* 7. Polaroid World-Travel Studio */
+  .polaroid-stage {
+    position: relative;
+    width: min(358px, 90vw);
+    padding: 20px 16px 18px;
+    border-radius: 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--pol-bg, linear-gradient(155deg, #2d1b2e, #181322));
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.52);
+    transition: background 0.55s ease;
+    overflow: hidden;
   }
-  .polaroid-photo-box { width: 100%; aspect-ratio: 3/3.65; background: #17151a; overflow: hidden; border-radius: 4px; }
-  .polaroid-photo-box img { width: 100%; height: 100%; object-fit: cover; transition: filter 0.22s ease; }
-  .polaroid-caption { margin-top: 12px; font-size: 16px; font-weight: 600; letter-spacing: 2px; }
-  .polaroid-sub { margin-top: 4px; font-size: 11px; color: #7c6f6a; }
-  .dev-bar { width: min(320px, 82vw); height: 7px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; margin-top: 12px; }
+  .pol-ambient-tag {
+    font-size: 10.5px; letter-spacing: 2.5px; color: rgba(255,255,255,0.82);
+    background: rgba(0,0,0,0.28); padding: 4px 12px; border-radius: 999px;
+    margin-bottom: 12px; backdrop-filter: blur(8px);
+  }
+  .polaroid-frame {
+    width: min(296px, 76vw); background: #fcfaf7; padding: 13px 13px 38px; border-radius: 9px;
+    box-shadow: 0 22px 48px rgba(0,0,0,0.48); color: #2c2422; text-align: center;
+    cursor: pointer; transition: transform 0.14s ease; touch-action: none; position: relative; z-index: 2;
+  }
+  .polaroid-photo-box { width: 100%; aspect-ratio: 3/3.72; background: #17151a; overflow: hidden; border-radius: 4px; position: relative; }
+  .polaroid-photo-box img { width: 100%; height: 100%; object-fit: cover; transition: filter 0.22s ease; display: block; }
+  .polaroid-caption { margin-top: 11px; font-size: 15.5px; font-weight: 600; letter-spacing: 1.8px; color: #2a201e; }
+  .polaroid-stamp { margin-top: 2px; font-size: 10px; letter-spacing: 2.4px; color: #99857d; font-family: Georgia, serif; font-style: italic; }
+  .polaroid-sub { margin-top: 6px; font-size: 10.5px; color: #7c6f6a; }
+  .dev-bar { width: min(296px, 76vw); height: 6px; background: rgba(255,255,255,0.16); border-radius: 999px; overflow: hidden; margin-top: 12px; }
   .dev-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ffbfa8, #f7d996); transition: width 0.14s linear; }
+  .scene-picker {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px;
+    width: min(358px, 90vw); margin-top: 12px;
+  }
+  .scene-chip {
+    border: 1px solid var(--border); background: var(--glass); color: var(--text);
+    padding: 8px 6px; border-radius: 14px; font-size: 12px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s ease; text-align: center; white-space: nowrap;
+  }
+  .scene-chip.active {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, rgba(255, 208, 194, 0.28), rgba(244, 212, 152, 0.22));
+    color: #fff; box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  }
+  .audio-eq {
+    display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; margin-right: 4px; vertical-align: middle;
+  }
+  .audio-eq i {
+    display: block; width: 2.5px; height: 4px; background: currentColor; border-radius: 2px;
+  }
+  .audio-eq.playing i:nth-child(1) { animation: eqBar 0.55s ease-in-out infinite alternate; }
+  .audio-eq.playing i:nth-child(2) { animation: eqBar 0.42s 0.15s ease-in-out infinite alternate; }
+  .audio-eq.playing i:nth-child(3) { animation: eqBar 0.60s 0.08s ease-in-out infinite alternate; }
+  @keyframes eqBar { from { height: 3px; } to { height: 12px; } }
 
   /* 8. Stickers + Poster */
   .sticker-grid {
@@ -460,13 +504,14 @@
   <p class="hint">💡 手指在卡片上滑动即可感受 3D 全息镭射反光，新增「像素 RPG」与「赛博霓虹」画风！</p>
 </section>
 
-<!-- 2. Zero-Buffering 60fps Canvas + Web Audio MV -->
+<!-- 2. Zero-Buffering 60fps Canvas + Native HTML5 Audio MV -->
 <section id="tab-video" class="panel">
+  <audio id="mvAudio" preload="auto" playsinline webkit-playsinline></audio>
   <div class="mv-stage">
     <canvas id="mvCanvas"></canvas>
     <div class="mv-center-play" id="mvPlayOverlay">
       <div class="play-orb">▶</div>
-      <div class="mv-play-tip">点我 0 缓冲秒播 · 7大宇宙卡点变身 MV</div>
+      <div class="mv-play-tip">点我播放 · 7大宇宙卡点变身 MV（带原声配乐）</div>
     </div>
   </div>
   <div class="mv-controls">
@@ -476,13 +521,16 @@
       <span id="mvTotTime">0:21</span>
     </div>
     <div class="btn-row">
-      <button class="action-btn" id="mvToggleBtn" type="button" style="margin-top:0;padding:8px 18px;">▶ 播放 MV</button>
-      <button class="ghost-btn active" data-bgm="0" type="button">🎵 音乐盒</button>
-      <button class="ghost-btn" data-bgm="1" type="button">🌙 午夜Lo-Fi</button>
+      <button class="action-btn" id="mvToggleBtn" type="button" style="margin-top:0;padding:8px 16px;">▶ 播放 MV</button>
+      <button class="ghost-btn active" id="mvMuteBtn" type="button"><span class="audio-eq" id="mvEq"><i></i><i></i><i></i></span>声音开</button>
+    </div>
+    <div class="btn-row" style="margin-top:8px;">
+      <button class="ghost-btn active" data-bgm="0" type="button">🎵 梦幻音乐盒</button>
+      <button class="ghost-btn" data-bgm="1" type="button">🌙 午夜 Lo-Fi</button>
       <button class="ghost-btn" data-bgm="2" type="button">⚡ 元气快闪</button>
     </div>
   </div>
-  <p class="hint">✨ 实时引擎现场渲染 + 现场合成原创 BGM，0 流量等待、微信里秒开绝不卡顿！（记得开手机声音）</p>
+  <p class="hint" id="mvAudioHint">✨ 已升级原生立体声 AAC 音轨：iPhone 即使开着侧边静音键也能正常出声，记得调大媒体音量 🔊</p>
 </section>
 
 <!-- 3. Magic Stardust Particle Portrait -->
@@ -537,15 +585,25 @@
   <p class="hint">🧩 点击空格旁边的方块即可滑动，把 9 块拼回完整美图解锁彩带烟花！</p>
 </section>
 
-<!-- 7. Polaroid Shake-to-Develop -->
+<!-- 7. Polaroid Shake-to-Develop with 6 Real Travel Scenes -->
 <section id="tab-polaroid" class="panel">
-  <div class="polaroid-frame" id="polaroidFrame">
-    <div class="polaroid-photo-box"><img id="polaroidImg" src="" alt="Polaroid" /></div>
-    <div class="polaroid-caption" id="polaroidCaption">90年代复古胶片</div>
-    <div class="polaroid-sub" id="polaroidStatus">点击下方快门，再搓动相纸加速显影</div>
+  <div class="polaroid-stage" id="polaroidStage">
+    <div class="pol-ambient-tag" id="polAmbientTag">🌸 KYOTO · 樱花午后</div>
+    <div class="polaroid-frame" id="polaroidFrame">
+      <div class="polaroid-photo-box"><img id="polaroidImg" src="" alt="Polaroid" /></div>
+      <div class="polaroid-caption" id="polaroidCaption">京都 · 樱花午后</div>
+      <div class="polaroid-stamp" id="polaroidStamp">KYOTO SAKURA · 2026</div>
+      <div class="polaroid-sub" id="polaroidStatus">点击下方场景立即瞬移拍照，搓动相纸加速显影</div>
+    </div>
+    <div class="dev-bar"><div class="dev-fill" id="devFill"></div></div>
   </div>
-  <div class="dev-bar"><div class="dev-fill" id="devFill"></div></div>
-  <button class="action-btn" id="shutterBtn" type="button">📸 按下快门 · 换一张拍立得</button>
+  <div class="scene-picker" id="scenePicker"></div>
+  <div class="btn-row">
+    <button class="action-btn" id="shutterBtn" type="button" style="margin-top:0;">📸 咔嚓！下一场景</button>
+    <button class="ghost-btn" id="polModeToggle" type="button">🎨 切到7重画风</button>
+    <button class="ghost-btn" id="savePolaroidBtn" type="button">💾 保存相纸</button>
+  </div>
+  <p class="hint">✨ 6 个专属旅行实景背景任你切换，拍照后手指来回搓动相纸可加速显影，还能保存带白边拍立得相片！</p>
 </section>
 
 <!-- 8. Stickers & Poster (Lazy Loaded!) -->
@@ -828,37 +886,57 @@ if (window.DeviceOrientationEvent && /Mobi|Android|iPhone|iPad/i.test(navigator.
   });
 }
 
-// ================= 2. ZERO-BUFFERING 60FPS CANVAS + WEB AUDIO MV =================
+// ================= 2. ZERO-BUFFERING 60FPS CANVAS + NATIVE HTML5 AUDIO MV =================
 const mvCanvas = document.getElementById('mvCanvas');
 const mvCtx = mvCanvas.getContext('2d');
+const mvAudio = document.getElementById('mvAudio');
 const mvPlayOverlay = document.getElementById('mvPlayOverlay');
 const mvToggleBtn = document.getElementById('mvToggleBtn');
+const mvMuteBtn = document.getElementById('mvMuteBtn');
+const mvEq = document.getElementById('mvEq');
+const mvAudioHint = document.getElementById('mvAudioHint');
 const mvSlider = document.getElementById('mvSlider');
 const mvCurTime = document.getElementById('mvCurTime');
 const mvTotTime = document.getElementById('mvTotTime');
 
 // MV sequence: Origin -> 6 stylized universes -> Rapid Montage -> Grand Finale!
-const MV_ORDER = [6, 0, 1, 2, 3, 4, 5]; // origin, anime, blindbox, hkfilm, pixel, cyberpunk, oil
+const MV_ORDER = [6, 0, 1, 2, 3, 4, 5];
 const MV_STYLES = [
-  { bpm: 100, wave: 'sine', bell: 0.085, name: '音乐盒' },
-  { bpm: 92,  wave: 'triangle', bell: 0.06, name: '午夜Lo-Fi' },
-  { bpm: 116, wave: 'sine', bell: 0.10, name: '元气快闪' }
+  { bpm: 100, src: './assets/bgm_0.m4a', name: '梦幻音乐盒' },
+  { bpm: 92,  src: './assets/bgm_1.m4a', name: '午夜 Lo-Fi' },
+  { bpm: 116, src: './assets/bgm_2.m4a', name: '元气快闪' }
 ];
 let mvStyleIdx = 0;
 let mvPlaying = false;
+let mvMuted = false;
 let mvElapsed = 0;
 let mvLastTs = 0;
 let mvRaf = 0;
-let mvBeatTimer = null;
-let mvLastStep = -1;
 let mvImgs = [];
+let mvAudioFallbackTried = {};
 const mvSparkles = Array.from({ length: 34 }, (_, i) => ({
   x: (i * 73) % 100 / 100, y: (i * 41) % 100 / 100,
   r: 1.5 + (i % 4) * 1.1, spd: 0.03 + (i % 5) * 0.012, ph: i * 0.7
 }));
 
 function mvBarDur() { return (60 / MV_STYLES[mvStyleIdx].bpm) * 4; }
-function mvTotalDur() { return mvBarDur() * 9; } // 7 scenes + 1 rapid montage + 1 finale
+function mvTotalDur() { return mvBarDur() * 9; }
+
+function setMVAudioTrack(idx) {
+  const st = MV_STYLES[idx];
+  mvAudio.src = st.src;
+  mvAudio.loop = true;
+  mvAudio.muted = mvMuted;
+  mvAudio.volume = 1.0;
+}
+setMVAudioTrack(0);
+mvAudio.addEventListener('error', () => {
+  if (!mvAudioFallbackTried[mvStyleIdx]) {
+    mvAudioFallbackTried[mvStyleIdx] = true;
+    mvAudio.src = CDN_FALLBACK + MV_STYLES[mvStyleIdx].src.replace('./', '');
+    if (mvPlaying) mvAudio.play().catch(() => {});
+  }
+});
 
 function resizeMV() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1036,111 +1114,81 @@ function renderMVFrame(t) {
   mvSlider.value = Math.round((t / total) * 1000);
 }
 
-// Live Web Audio Beat Synthesizer synced to MV time!
-const CHORDS = [
-  [53,57,60,64], [52,55,59,62], [50,53,57,60], [48,52,55,59],
-  [53,57,60,64], [55,59,62,65], [45,52,55,59], [55,59,62,67], [48,55,59,64]
-];
-const MEL = [76,79,81,79, 79,76,74,71, 72,76,77,76, 76,79,81,84];
-function midiFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
-function triggerMVStep(step) {
-  const ac = ensureAudio(); if (!ac) return;
-  const st = MV_STYLES[mvStyleIdx];
-  const bar = Math.floor(step / 8) % 9;
-  const beatInBar = step % 8; // 8th-note grid
-  const now = ac.currentTime;
-
-  // Chord pad on beat 1 of each bar
-  if (beatInBar === 0) {
-    CHORDS[bar].forEach((m, i) => {
-      const o = ac.createOscillator(), g = ac.createGain();
-      o.type = st.wave; o.frequency.value = midiFreq(m);
-      g.gain.setValueAtTime(0.001, now + i * 0.02);
-      g.gain.exponentialRampToValueAtTime(0.048, now + i * 0.02 + 0.05);
-      g.gain.exponentialRampToValueAtTime(0.0005, now + mvBarDur() * 0.96);
-      o.connect(g); g.connect(ac.destination);
-      o.start(now + i * 0.02); o.stop(now + mvBarDur());
-    });
-    // Sparkle chime on scene cut!
-    if (bar >= 1) {
-      [79, 84, 88].forEach((m, i) => {
-        const o = ac.createOscillator(), g = ac.createGain();
-        o.type = 'sine'; o.frequency.value = midiFreq(m);
-        g.gain.setValueAtTime(0.001, now + i * 0.03);
-        g.gain.exponentialRampToValueAtTime(0.045, now + i * 0.03 + 0.015);
-        g.gain.exponentialRampToValueAtTime(0.0005, now + 0.45);
-        o.connect(g); g.connect(ac.destination);
-        o.start(now + i * 0.03); o.stop(now + 0.5);
-      });
-    }
-  }
-  // Sparkling melody note on quarter beats (or eighth notes in rapid montage!)
-  if (beatInBar % 2 === 0 || bar === 7) {
-    const m = MEL[(bar * 2 + Math.floor(beatInBar / 2)) % MEL.length] + (bar === 7 ? 5 : 0);
-    const o = ac.createOscillator(), g = ac.createGain();
-    o.type = 'sine'; o.frequency.value = midiFreq(m);
-    g.gain.setValueAtTime(0.001, now);
-    g.gain.exponentialRampToValueAtTime(st.bell, now + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.0005, now + 0.42);
-    o.connect(g); g.connect(ac.destination);
-    o.start(now); o.stop(now + 0.46);
-  }
-  // Soft lo-fi kick on beats 1 & 3.5 (and every beat on rapid bar!)
-  if (bar >= 1 && (beatInBar === 0 || beatInBar === 5 || (bar === 7 && beatInBar % 2 === 0))) {
-    const o = ac.createOscillator(), g = ac.createGain();
-    o.frequency.setValueAtTime(135, now);
-    o.frequency.exponentialRampToValueAtTime(44, now + 0.14);
-    g.gain.setValueAtTime(0.18, now);
-    g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-    o.connect(g); g.connect(ac.destination);
-    o.start(now); o.stop(now + 0.2);
-  }
-}
-
 async function ensureMVImgs() {
   if (mvImgs.length === UNIVERSES.length) return;
   mvImgs = await Promise.all(UNIVERSES.map(loadUniverseImg));
 }
 async function initMVPreview() {
+  mvAudio.load();
   await ensureMVImgs();
   if (!mvPlaying) renderMVFrame(mvElapsed || 3.2);
 }
 function mvLoop(ts) {
   if (!mvPlaying) return;
-  if (!mvLastTs) mvLastTs = ts;
-  const dt = Math.min(0.05, (ts - mvLastTs) / 1000);
-  mvLastTs = ts;
-  mvElapsed += dt;
   const total = mvTotalDur();
-  if (mvElapsed >= total) {
-    mvElapsed = 0; mvLastStep = -1;
+  // Lock timeline directly to native HTML5 <audio> clock once playing for millisecond beat sync!
+  if (!mvAudio.paused && !isNaN(mvAudio.currentTime) && mvAudio.readyState >= 2) {
+    mvElapsed = mvAudio.currentTime % total;
+    mvLastTs = ts;
+  } else {
+    if (!mvLastTs) mvLastTs = ts;
+    const dt = Math.min(0.05, (ts - mvLastTs) / 1000);
+    mvLastTs = ts;
+    mvElapsed = (mvElapsed + dt) % total;
   }
-  const stepDur = mvBarDur() / 8;
-  const curStep = Math.floor(mvElapsed / stepDur);
-  if (curStep !== mvLastStep) { mvLastStep = curStep; triggerMVStep(curStep); }
   renderMVFrame(mvElapsed);
   mvRaf = requestAnimationFrame(mvLoop);
 }
-async function startMV() {
-  ensureAudio();
-  await ensureMVImgs();
-  if (mvElapsed >= mvTotalDur() - 0.1) mvElapsed = 0;
-  mvPlaying = true; mvLastTs = 0; mvLastStep = -1;
+function startMV() {
+  // CRITICAL for iOS Safari & WeChat: call mvAudio.play() SYNCHRONOUSLY inside user tap!
+  mvAudio.muted = mvMuted;
+  mvAudio.volume = 1.0;
+  try {
+    if (Math.abs((mvAudio.currentTime || 0) - mvElapsed) > 0.35 && mvAudio.readyState >= 1) {
+      mvAudio.currentTime = mvElapsed % mvTotalDur();
+    }
+  } catch (_) {}
+  const playPromise = mvAudio.play();
+  if (playPromise && typeof playPromise.then === 'function') {
+    playPromise.then(() => {
+      document.getElementById('mvEq')?.classList.add('playing');
+      mvAudioHint.textContent = '🔊 原声立体声配乐正在播放中 · 点击上方风格按钮可实时切歌';
+    }).catch(() => {
+      mvAudioHint.textContent = '🔊 若未出声，请再点一下「声音开」按钮或调大手机媒体音量';
+    });
+  }
+  mvPlaying = true; mvLastTs = 0;
   mvPlayOverlay.classList.add('hidden');
   mvToggleBtn.textContent = '⏸ 暂停 MV';
-  mvRaf = requestAnimationFrame(mvLoop);
+  ensureMVImgs().then(() => {
+    if (mvPlaying) {
+      cancelAnimationFrame(mvRaf);
+      mvRaf = requestAnimationFrame(mvLoop);
+    }
+  });
 }
 function stopMV() {
   mvPlaying = false;
   cancelAnimationFrame(mvRaf);
+  mvAudio.pause();
+  document.getElementById('mvEq')?.classList.remove('playing');
   mvPlayOverlay.classList.remove('hidden');
   mvToggleBtn.textContent = '▶ 播放 MV';
 }
 mvPlayOverlay.addEventListener('click', startMV);
 mvToggleBtn.addEventListener('click', () => mvPlaying ? stopMV() : startMV());
+mvMuteBtn.addEventListener('click', () => {
+  mvMuted = !mvMuted;
+  mvAudio.muted = mvMuted;
+  if (!mvMuted && mvPlaying && mvAudio.paused) mvAudio.play().catch(() => {});
+  mvMuteBtn.classList.toggle('active', !mvMuted);
+  mvMuteBtn.innerHTML = mvMuted
+    ? '🔇 已静音'
+    : `<span class="audio-eq ${mvPlaying ? 'playing' : ''}" id="mvEq"><i></i><i></i><i></i></span>声音开`;
+});
 mvSlider.addEventListener('input', () => {
   mvElapsed = (Number(mvSlider.value) / 1000) * mvTotalDur();
-  mvLastStep = -1;
+  try { if (mvAudio.readyState >= 1) mvAudio.currentTime = mvElapsed; } catch (_) {}
   renderMVFrame(mvElapsed);
 });
 document.querySelectorAll('[data-bgm]').forEach(btn => {
@@ -1148,8 +1196,14 @@ document.querySelectorAll('[data-bgm]').forEach(btn => {
     document.querySelectorAll('[data-bgm]').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     mvStyleIdx = Number(btn.dataset.bgm);
-    mvLastStep = -1;
-    if (mvPlaying) { mvLastTs = 0; }
+    mvElapsed = 0;
+    setMVAudioTrack(mvStyleIdx);
+    if (mvPlaying) {
+      mvAudio.currentTime = 0;
+      mvAudio.play().catch(() => {});
+    } else {
+      startMV();
+    }
   });
 });
 
@@ -1447,33 +1501,128 @@ peekBtn.addEventListener('click', () => {
   if (puzzlePeek.classList.contains('show')) setTimeout(() => puzzlePeek.classList.remove('show'), 1800);
 });
 
-// ================= 7. POLAROID =================
-let polIdx = 2, devProgress = 100, lastShakeX = 0;
+// ================= 7. POLAROID WORLD-TRAVEL CAMERA (6 REAL SCENES + 7 UNIVERSES) =================
+const POLAROID_SCENES = [
+  {
+    src: './assets/scenes/scene_01_sakura.jpg',
+    chip: '🌸 京都樱花',
+    title: '京都 · 樱花午后',
+    stamp: 'KYOTO SAKURA · SPRING',
+    tag: '🌸 KYOTO · 樱花树下微风',
+    bg: 'radial-gradient(circle at 22% 18%, #6d3a55 0%, #2f1b2c 55%, #18101c 100%)'
+  },
+  {
+    src: './assets/scenes/scene_02_snow.jpg',
+    chip: '❄️ 北海道初雪',
+    title: '北海道 · 初雪之夜',
+    stamp: 'HOKKAIDO · FIRST SNOW',
+    tag: '❄️ OTARU · 蓝调初雪灯火',
+    bg: 'radial-gradient(circle at 75% 15%, #2b4c78 0%, #17233a 58%, #0e1320 100%)'
+  },
+  {
+    src: './assets/scenes/scene_03_beach.jpg',
+    chip: '🌊 镰仓日落',
+    title: '镰仓 · 黄金日落海',
+    stamp: 'KAMAKURA · GOLDEN SEA',
+    tag: '🌊 KAMAKURA · 橘子海落日',
+    bg: 'radial-gradient(circle at 80% 15%, #8a4a35 0%, #3d2128 56%, #181018 100%)'
+  },
+  {
+    src: './assets/scenes/scene_04_paris.jpg',
+    chip: '🗼 巴黎左岸',
+    title: '巴黎 · 左岸咖啡馆',
+    stamp: 'PARIS · CAFÉ TWILIGHT',
+    tag: '🗼 PARIS · 暮色铁塔咖啡',
+    bg: 'radial-gradient(circle at 25% 18%, #583a6b 0%, #2a1d39 58%, #140f1e 100%)'
+  },
+  {
+    src: './assets/scenes/scene_05_ferris.jpg',
+    chip: '🎡 梦幻摩天轮',
+    title: '游乐园 · 星夜摩天轮',
+    stamp: 'STARLIT FERRIS WHEEL',
+    tag: '🎡 CARNIVAL · 星夜霓虹',
+    bg: 'radial-gradient(circle at 75% 20%, #4b2b68 0%, #1d1a3c 55%, #0e0d1d 100%)'
+  },
+  {
+    src: './assets/scenes/scene_06_cabin.jpg',
+    chip: '🌲 森林木屋',
+    title: '北欧 · 森林暖炉木屋',
+    stamp: 'NORDIC CABIN · COZY',
+    tag: '🌲 FOREST · 壁炉木屋暖灯',
+    bg: 'radial-gradient(circle at 25% 20%, #6c4327 0%, #301f17 56%, #16100d 100%)'
+  }
+];
+
+let polUseScenes = true;
+let polIdx = 0, devProgress = 100, lastShakeX = 0;
+const polaroidStage = document.getElementById('polaroidStage');
+const polAmbientTag = document.getElementById('polAmbientTag');
 const polaroidImg = document.getElementById('polaroidImg');
 const polaroidFrame = document.getElementById('polaroidFrame');
+const polaroidCaption = document.getElementById('polaroidCaption');
+const polaroidStamp = document.getElementById('polaroidStamp');
 const devFill = document.getElementById('devFill');
 const polStatus = document.getElementById('polaroidStatus');
+const scenePicker = document.getElementById('scenePicker');
+const polModeToggle = document.getElementById('polModeToggle');
+
+function getActivePolList() {
+  if (polUseScenes) return POLAROID_SCENES;
+  return UNIVERSES.map(u => ({
+    src: u.src, chip: u.short, title: u.title, stamp: u.en,
+    tag: `✨ ${u.en}`,
+    bg: 'radial-gradient(circle at 25% 18%, #3f2447 0%, #1c1328 60%, #100b17 100%)'
+  }));
+}
+
+function renderScenePicker() {
+  const list = getActivePolList();
+  scenePicker.innerHTML = '';
+  list.forEach((item, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'scene-chip' + (i === polIdx ? ' active' : '');
+    b.textContent = item.chip;
+    b.addEventListener('click', () => shootPolaroid(i));
+    scenePicker.appendChild(b);
+  });
+}
+
 function updatePolaroidVisual() {
   const p = Math.min(100, Math.max(0, devProgress)) / 100;
-  polaroidImg.style.filter = `brightness(${0.08 + p * 0.92}) blur(${(1 - p) * 16}px) sepia(${(1 - p) * 0.75})`;
+  polaroidImg.style.filter = `brightness(${0.08 + p * 0.92}) blur(${(1 - p) * 16}px) sepia(${(1 - p) * 0.72})`;
   devFill.style.width = `${p * 100}%`;
-  polStatus.textContent = p >= 0.99 ? '✨ 显影完成！点快门换下一张' : `正在显影 ${Math.round(p * 100)}%（手指搓动相纸加速！）`;
+  polStatus.textContent = p >= 0.99 ? '✨ 显影完成！切换上方场景或点「保存相纸」' : `正在显影 ${Math.round(p * 100)}%（手指搓动相纸加速！）`;
 }
-function initPolaroid() { polaroidImg.src = UNIVERSES[polIdx].src; updatePolaroidVisual(); }
-function takePolaroid() {
-  polIdx = (polIdx + 1) % UNIVERSES.length;
-  const u = UNIVERSES[polIdx];
-  polaroidImg.src = u.src;
-  document.getElementById('polaroidCaption').textContent = u.title;
-  devProgress = 4; updatePolaroidVisual();
-  playTone([880, 440], 0.09);
+
+function shootPolaroid(targetIdx, instant = false) {
+  const list = getActivePolList();
+  polIdx = ((targetIdx % list.length) + list.length) % list.length;
+  const item = list[polIdx];
+  polaroidStage.style.setProperty('--pol-bg', item.bg);
+  polAmbientTag.textContent = item.tag;
+  polaroidCaption.textContent = item.title;
+  polaroidStamp.textContent = item.stamp;
+  polaroidImg.crossOrigin = 'anonymous';
+  polaroidImg.src = item.src;
+  polaroidImg.onerror = () => { polaroidImg.src = CDN_FALLBACK + item.src.replace('./', ''); };
+  devProgress = instant ? 100 : 4;
+  updatePolaroidVisual();
+  scenePicker.querySelectorAll('.scene-chip').forEach((c, i) => c.classList.toggle('active', i === polIdx));
+  if (!instant) playTone([880, 440], 0.09);
 }
-setInterval(() => { if (polaroidInit && devProgress < 100) { devProgress = Math.min(100, devProgress + 1.3); updatePolaroidVisual(); } }, 140);
+
+function initPolaroid() {
+  renderScenePicker();
+  shootPolaroid(0, true);
+}
+
+setInterval(() => { if (polaroidInit && devProgress < 100) { devProgress = Math.min(100, devProgress + 1.4); updatePolaroidVisual(); } }, 135);
 function rubPolaroid(x) {
   if (devProgress < 100) {
     const dx = Math.abs(x - lastShakeX); lastShakeX = x;
     if (dx > 5) {
-      devProgress = Math.min(100, devProgress + 4.6);
+      devProgress = Math.min(100, devProgress + 4.8);
       polaroidFrame.style.transform = `rotate(${(Math.random() - 0.5) * 5}deg)`;
       updatePolaroidVisual();
     }
@@ -1483,7 +1632,42 @@ polaroidFrame.addEventListener('mousemove', e => rubPolaroid(e.clientX));
 polaroidFrame.addEventListener('touchmove', e => { if (devProgress < 100 && e.touches[0]) { e.preventDefault(); rubPolaroid(e.touches[0].clientX); } }, { passive: false });
 polaroidFrame.addEventListener('mouseleave', () => { polaroidFrame.style.transform = 'rotate(0deg)'; });
 polaroidFrame.addEventListener('touchend', () => { polaroidFrame.style.transform = 'rotate(0deg)'; });
-document.getElementById('shutterBtn').addEventListener('click', takePolaroid);
+document.getElementById('shutterBtn').addEventListener('click', () => shootPolaroid(polIdx + 1, false));
+polModeToggle.addEventListener('click', () => {
+  polUseScenes = !polUseScenes;
+  polIdx = 0;
+  polModeToggle.textContent = polUseScenes ? '🎨 切到7重画风' : '🗺️ 切回6大实景';
+  renderScenePicker();
+  shootPolaroid(0, false);
+});
+
+// Export authentic Polaroid frame PNG to save modal!
+document.getElementById('savePolaroidBtn').addEventListener('click', () => {
+  const list = getActivePolList();
+  const item = list[polIdx];
+  try {
+    const c = document.createElement('canvas');
+    c.width = 760; c.height = 980;
+    const x = c.getContext('2d');
+    x.fillStyle = '#fcfaf7';
+    x.fillRect(0, 0, c.width, c.height);
+    if (polaroidImg.complete && polaroidImg.naturalWidth) {
+      drawCoverImg(x, polaroidImg, 36, 36, 688, 770, 1.0);
+    }
+    x.strokeStyle = 'rgba(0,0,0,0.08)'; x.lineWidth = 2;
+    x.strokeRect(36, 36, 688, 770);
+    x.fillStyle = '#2a201e'; x.textAlign = 'center';
+    x.font = '600 36px "PingFang SC", -apple-system, sans-serif';
+    x.fillText(item.title, 380, 876);
+    x.fillStyle = '#927f77';
+    x.font = 'italic 20px Georgia, serif';
+    x.fillText(item.stamp, 380, 916);
+    const dataUrl = c.toDataURL('image/jpeg', 0.92);
+    openSaveModal(dataUrl, `拍立得 · ${item.title}`, `polaroid_${polIdx + 1}.jpg`);
+  } catch (_) {
+    openSaveModal(item.src, `拍立得 · ${item.title}`, `polaroid_${polIdx + 1}.jpg`);
+  }
+});
 
 // ================= 8. LAZY STICKERS + POSTER MODAL =================
 const saveModal = document.getElementById('saveModal');
