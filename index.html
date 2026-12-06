@@ -2,302 +2,264 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow" />
-<title>✨ 拆开你的平行宇宙盲盒</title>
-<meta name="description" content="3D 全息镭射闪卡 · 卡点变身短片 · 隐藏款盲盒抽卡 · 拍立得摇一摇显影 · 专属萌系表情包" />
+<title>✨ 平行宇宙游乐园 · 7重画风互动馆</title>
+<meta name="description" content="3D全息闪卡 · 零缓冲秒播卡点MV · 魔法星尘粒子 · 隐藏款抽盲盒 · 宇宙性格测试 · 拼图 · 拍立得 · 专属表情包" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="✨ 拆开你的平行宇宙盲盒" />
-<meta property="og:description" content="点开晃动 3D 全息闪卡、抽隐藏款盲盒、看平行宇宙变身短片，还能长按存专属表情包！" />
+<meta property="og:title" content="✨ 拆开你的平行宇宙游乐园" />
+<meta property="og:description" content="7重平行宇宙画风：秒播音乐卡点短片、指尖星尘粒子画、3D全息闪卡、盲盒抽卡、性格测试、拼图和专属表情包！" />
 <meta property="og:image" content="https://a1904557576-bit.github.io/starlight-card-9x4m/assets/share_cover.jpg" />
 <style>
   :root {
-    --bg-1: #110e16;
-    --accent: #f6c7b6;
-    --gold: #f0d095;
+    --bg-1: #110d17;
+    --accent: #f8c6b8;
+    --gold: #f4d498;
+    --pink: #ffa7c4;
+    --cyan: #8ce4ff;
     --glass: rgba(255, 255, 255, 0.08);
     --border: rgba(255, 255, 255, 0.16);
-    --text: #fbf7f4;
-    --muted: rgba(251, 247, 244, 0.70);
+    --text: #fcf8f5;
+    --muted: rgba(252, 248, 245, 0.70);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
-    background: radial-gradient(circle at 18% 12%, #2c1e37 0%, var(--bg-1) 54%, #0b090f 100%);
+    background: radial-gradient(circle at 18% 10%, #2f1d3d 0%, var(--bg-1) 54%, #09070d 100%);
     color: var(--text);
     min-height: 100vh;
     overflow-x: hidden;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: max(22px, env(safe-area-inset-top)) 16px max(52px, env(safe-area-inset-bottom));
+    padding: max(18px, env(safe-area-inset-top)) 14px max(56px, env(safe-area-inset-bottom));
   }
-  .wx-thumb {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-    pointer-events: none;
-  }
+  .wx-thumb { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   .ambient-orb {
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(88px);
-    opacity: 0.24;
-    pointer-events: none;
-    z-index: 0;
+    position: fixed; border-radius: 50%; filter: blur(88px); opacity: 0.24;
+    pointer-events: none; z-index: 0;
   }
   .orb-1 { width: 320px; height: 320px; background: #ff9b8a; top: -70px; left: -60px; }
   .orb-2 { width: 360px; height: 360px; background: #89b7ff; bottom: -100px; right: -70px; }
 
   header {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    margin-bottom: 20px;
+    position: relative; z-index: 2; text-align: center; margin-bottom: 16px; width: 100%; max-width: 720px;
   }
-  .eyebrow {
-    font-size: 10.5px;
-    letter-spacing: 3.8px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 6px;
+  .top-bar {
+    display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 6px;
   }
+  .eyebrow { font-size: 10px; letter-spacing: 3.6px; text-transform: uppercase; color: var(--gold); }
+  .letter-chip {
+    border: 1px solid rgba(255, 200, 185, 0.45);
+    background: linear-gradient(135deg, rgba(255, 192, 182, 0.22), rgba(244, 212, 152, 0.16));
+    color: #ffe8d6;
+    font-size: 11.5px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    animation: gentlePulse 2.6s ease-in-out infinite;
+  }
+  @keyframes gentlePulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
   h1 {
-    font-size: clamp(23px, 6vw, 36px);
+    font-size: clamp(22px, 5.8vw, 34px);
     font-weight: 600;
     letter-spacing: 1.5px;
     background: linear-gradient(120deg, #fff 15%, #ffd9cb 55%, #f5d89e 90%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
-  .subtitle {
-    margin-top: 6px;
-    font-size: 13px;
-    color: var(--muted);
-  }
+  .subtitle { margin-top: 5px; font-size: 12.5px; color: var(--muted); }
 
-  .tabs-wrap {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 720px;
-    display: flex;
-    justify-content: center;
-    margin-bottom: 22px;
-  }
+  /* 8-tab compact 2x4 grid on mobile, sleek pill bar on desktop */
+  .tabs-wrap { position: relative; z-index: 2; width: 100%; max-width: 740px; margin-bottom: 18px; }
   .tabs {
-    display: inline-flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
     gap: 6px;
-    padding: 5px;
-    border-radius: 24px;
+    padding: 6px;
+    border-radius: 20px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid var(--border);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
   }
+  @media (min-width: 700px) {
+    .tabs { display: flex; flex-wrap: wrap; justify-content: center; border-radius: 999px; }
+  }
   .tab-btn {
     border: none;
     background: transparent;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 500;
-    padding: 8px 14px;
-    border-radius: 999px;
+    padding: 8px 6px;
+    border-radius: 14px;
     cursor: pointer;
-    transition: all 0.22s ease;
+    transition: all 0.2s ease;
     white-space: nowrap;
+    text-align: center;
   }
-  .tab-btn:hover { color: #fff; }
+  @media (min-width: 700px) { .tab-btn { padding: 8px 14px; border-radius: 999px; font-size: 13px; } }
   .tab-btn.active {
-    background: linear-gradient(135deg, rgba(255, 210, 195, 0.28), rgba(240, 208, 149, 0.22));
+    background: linear-gradient(135deg, rgba(255, 206, 192, 0.30), rgba(244, 212, 152, 0.24));
     color: #fff;
-    box-shadow: inset 0 0 0 1px rgba(255, 230, 210, 0.45), 0 6px 18px rgba(0, 0, 0, 0.25);
+    box-shadow: inset 0 0 0 1px rgba(255, 230, 210, 0.45), 0 6px 16px rgba(0, 0, 0, 0.25);
   }
 
   .panel {
-    position: relative;
-    z-index: 2;
-    display: none;
-    width: 100%;
-    max-width: 820px;
-    animation: fadeIn 0.32s ease;
+    position: relative; z-index: 2; display: none; width: 100%; max-width: 820px;
+    animation: fadeIn 0.28s ease;
   }
   .panel.active { display: flex; flex-direction: column; align-items: center; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* Mode 1: 3D Holographic Card */
-  .holo-stage { perspective: 1100px; padding: 6px 0 18px; }
+  /* Shared buttons & chips */
+  .action-btn {
+    border: none; margin-top: 12px; padding: 10px 22px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 600; cursor: pointer;
+    background: linear-gradient(135deg, #ffd4c4, #f5c98a); color: #24171f;
+    box-shadow: 0 8px 24px rgba(245, 201, 138, 0.28); transition: transform 0.18s ease;
+  }
+  .action-btn:active { transform: scale(0.96); }
+  .ghost-btn {
+    border: 1px solid var(--border); background: var(--glass); color: var(--text);
+    padding: 8px 15px; border-radius: 999px; font-size: 12.5px; cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .ghost-btn.active, .ghost-btn:hover { border-color: var(--gold); background: rgba(244, 212, 152, 0.16); color: #fff; }
+  .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+  .hint { margin-top: 10px; font-size: 12px; color: var(--muted); text-align: center; line-height: 1.5; max-width: 380px; }
+
+  /* Universe pill selector */
+  .card-selector {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 6px; max-width: 560px;
+  }
+  .thumb-btn {
+    display: flex; align-items: center; gap: 6px; padding: 4px 11px 4px 4px;
+    border-radius: 999px; border: 1px solid var(--border); background: var(--glass);
+    color: var(--text); font-size: 12px; cursor: pointer; transition: all 0.2s ease;
+  }
+  .thumb-btn img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; background: #261f30; }
+  .thumb-btn.active, .thumb-btn:hover {
+    border-color: var(--gold); background: rgba(255, 224, 198, 0.18); transform: translateY(-1px);
+  }
+
+  /* 1. 3D Holographic Card */
+  .holo-stage { perspective: 1100px; padding: 4px 0 14px; }
   .holo-card {
-    position: relative;
-    width: min(336px, 84vw);
-    aspect-ratio: 3 / 4.22;
-    border-radius: 26px;
-    transform-style: preserve-3d;
-    transition: transform 0.14s ease-out;
-    cursor: grab;
-    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.22);
-    background: #17131e;
-    overflow: hidden;
-    user-select: none;
-    touch-action: none;
+    position: relative; width: min(328px, 82vw); aspect-ratio: 3 / 4.18;
+    border-radius: 26px; transform-style: preserve-3d; transition: transform 0.14s ease-out;
+    cursor: grab; box-shadow: 0 26px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.22);
+    background: linear-gradient(135deg, #241930, #16111e); overflow: hidden; user-select: none; touch-action: none;
   }
-  .holo-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    pointer-events: none;
-  }
+  .holo-card img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; transition: opacity 0.25s ease; }
   .holo-foil {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      115deg,
-      transparent 16%,
-      rgba(255, 174, 214, 0.34) 34%,
-      rgba(143, 232, 255, 0.38) 48%,
-      rgba(255, 241, 166, 0.36) 62%,
-      transparent 78%
-    );
-    background-size: 240% 240%;
-    background-position: var(--mx, 50%) var(--my, 50%);
-    mix-blend-mode: color-dodge;
-    opacity: var(--glare, 0.38);
-    pointer-events: none;
-    transition: opacity 0.2s ease;
+    position: absolute; inset: 0;
+    background: linear-gradient(115deg, transparent 16%, rgba(255,174,214,0.34) 34%, rgba(143,232,255,0.38) 48%, rgba(255,241,166,0.36) 62%, transparent 78%);
+    background-size: 240% 240%; background-position: var(--mx, 50%) var(--my, 50%);
+    mix-blend-mode: color-dodge; opacity: var(--glare, 0.38); pointer-events: none;
   }
   .holo-sparkle {
-    position: absolute;
-    inset: 0;
+    position: absolute; inset: 0;
     background-image:
       radial-gradient(circle at 22% 26%, rgba(255,255,255,0.68) 0 1.6px, transparent 2.2px),
       radial-gradient(circle at 78% 18%, rgba(255,244,200,0.72) 0 1.6px, transparent 2.2px),
       radial-gradient(circle at 68% 72%, rgba(255,255,255,0.58) 0 1.4px, transparent 2.2px),
       radial-gradient(circle at 30% 80%, rgba(190,235,255,0.68) 0 1.6px, transparent 2.2px);
-    mix-blend-mode: screen;
-    opacity: calc(var(--glare, 0.38) * 0.9);
-    pointer-events: none;
+    mix-blend-mode: screen; opacity: calc(var(--glare, 0.38) * 0.9); pointer-events: none;
   }
   .holo-overlay {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 16px;
-    background: linear-gradient(180deg, rgba(0,0,0,0.34) 0%, transparent 25%, transparent 62%, rgba(10,8,14,0.88) 100%);
+    position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between;
+    padding: 15px; background: linear-gradient(180deg, rgba(0,0,0,0.34) 0%, transparent 24%, transparent 62%, rgba(10,8,14,0.90) 100%);
     pointer-events: none;
   }
   .card-top { display: flex; justify-content: space-between; align-items: center; }
   .rarity-badge {
-    padding: 4px 11px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.2px;
-    background: linear-gradient(135deg, #ffe2a8, #f7a6c4);
-    color: #211521;
-    box-shadow: 0 4px 14px rgba(255, 210, 175, 0.4);
+    padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: 1px;
+    background: linear-gradient(135deg, #ffe2a8, #f7a6c4); color: #211521;
   }
   .card-no {
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: rgba(255,255,255,0.88);
-    background: rgba(0,0,0,0.38);
-    padding: 4px 10px;
-    border-radius: 999px;
-    backdrop-filter: blur(8px);
+    font-size: 10.5px; letter-spacing: 2px; color: rgba(255,255,255,0.88);
+    background: rgba(0,0,0,0.38); padding: 4px 10px; border-radius: 999px;
   }
-  .card-bottom h2 { font-size: 21px; font-weight: 600; letter-spacing: 1.2px; }
-  .card-bottom .en { font-size: 10.5px; letter-spacing: 2.8px; color: var(--gold); margin-top: 2px; }
-  .card-bottom .quote { font-size: 12.5px; color: rgba(255,255,255,0.84); margin-top: 7px; line-height: 1.45; }
-
-  .card-selector {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 4px;
-  }
-  .thumb-btn {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 5px 12px 5px 5px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--glass);
-    color: var(--text);
-    font-size: 12.5px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-  .thumb-btn img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
-  .thumb-btn.active, .thumb-btn:hover {
-    border-color: var(--gold);
-    background: rgba(255, 224, 198, 0.16);
-    transform: translateY(-2px);
-  }
+  .card-bottom h2 { font-size: 20px; font-weight: 600; letter-spacing: 1px; }
+  .card-bottom .en { font-size: 10px; letter-spacing: 2.6px; color: var(--gold); margin-top: 2px; }
+  .card-bottom .quote { font-size: 12px; color: rgba(255,255,255,0.84); margin-top: 6px; line-height: 1.45; }
   .gyro-btn {
-    margin-top: 12px;
-    padding: 8px 16px;
-    border-radius: 999px;
-    border: 1px solid rgba(240, 208, 149, 0.45);
-    background: rgba(240, 208, 149, 0.12);
-    color: var(--gold);
-    font-size: 12.5px;
-    cursor: pointer;
-    display: none;
+    margin-top: 10px; padding: 7px 14px; border-radius: 999px;
+    border: 1px solid rgba(244, 212, 152, 0.45); background: rgba(244, 212, 152, 0.12);
+    color: var(--gold); font-size: 12px; cursor: pointer; display: none;
   }
   .gyro-btn.visible { display: inline-block; }
-  .hint { margin-top: 12px; font-size: 12px; color: var(--muted); text-align: center; line-height: 1.5; }
 
-  /* Mode 2: Video Reel */
-  .video-shell {
-    width: min(360px, 88vw);
-    border-radius: 26px;
-    overflow: hidden;
-    background: #0d0a11;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    box-shadow: 0 28px 68px rgba(0, 0, 0, 0.6);
+  /* 2. Instant-Play 60fps Canvas MV Player */
+  .mv-stage {
+    position: relative; width: min(338px, 84vw); aspect-ratio: 9 / 15.2;
+    border-radius: 26px; overflow: hidden;
+    background: #140f1b; border: 1px solid rgba(255,255,255,0.22);
+    box-shadow: 0 26px 64px rgba(0,0,0,0.62);
   }
-  .video-shell video {
-    width: 100%;
-    aspect-ratio: 9 / 16;
-    display: block;
-    background: #0d0a11;
-    object-fit: cover;
+  #mvCanvas { width: 100%; height: 100%; display: block; }
+  .mv-center-play {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: rgba(12, 9, 17, 0.42); cursor: pointer; transition: opacity 0.25s ease;
   }
-  .video-meta {
-    padding: 14px 16px;
-    text-align: center;
-    background: rgba(255, 255, 255, 0.04);
+  .mv-center-play.hidden { opacity: 0; pointer-events: none; }
+  .play-orb {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(255,220,205,0.95), rgba(245,200,136,0.95));
+    color: #21141c; font-size: 28px; display: flex; align-items: center; justify-content: center;
+    padding-left: 5px; box-shadow: 0 0 0 12px rgba(255,220,205,0.18), 0 16px 36px rgba(0,0,0,0.45);
   }
-  .video-meta h3 { font-size: 15px; font-weight: 600; color: #fff; }
-  .video-meta p { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .mv-play-tip { margin-top: 14px; font-size: 13px; color: #fff; font-weight: 500; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+  .mv-controls {
+    width: min(338px, 84vw); margin-top: 12px;
+    background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+    border-radius: 18px; padding: 12px 14px;
+  }
+  .mv-progress-row { display: flex; align-items: center; gap: 10px; }
+  .mv-progress-row span { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 34px; }
+  .mv-slider {
+    flex: 1; -webkit-appearance: none; appearance: none; height: 5px; border-radius: 999px;
+    background: rgba(255,255,255,0.18); outline: none;
+  }
+  .mv-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--gold); cursor: pointer;
+  }
 
-  /* Mode 3: Blind Box Gacha */
-  .gacha-wrap { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  /* 3. Magic Stardust Particle Canvas */
+  .particle-shell {
+    position: relative; width: min(338px, 84vw); aspect-ratio: 3 / 4;
+    border-radius: 26px; overflow: hidden;
+    background: radial-gradient(circle at 50% 45%, #1d1429 0%, #0a0710 100%);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.58);
+    touch-action: none;
+  }
+  #particleCanvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+  .particle-badge {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    background: rgba(12, 9, 18, 0.65); border: 1px solid rgba(255,255,255,0.18);
+    padding: 4px 12px; border-radius: 999px; font-size: 11px; color: var(--gold);
+    pointer-events: none; white-space: nowrap;
+  }
+
+  /* 4. Blind Box Gacha */
+  .collection-pill {
+    margin-bottom: 14px; padding: 5px 14px; border-radius: 999px;
+    background: rgba(255,255,255,0.08); border: 1px solid var(--border);
+    font-size: 12px; color: var(--gold);
+  }
   .mystery-box {
-    width: 224px;
-    height: 224px;
-    border-radius: 32px;
+    width: 210px; height: 210px; border-radius: 30px;
     background: linear-gradient(145deg, #ffd8cf, #f8b4c4 52%, #e6b8ff);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    position: relative;
-    box-shadow: 0 26px 56px rgba(246, 166, 194, 0.28), inset 0 2px 16px rgba(255,255,255,0.75);
-    transition: transform 0.22s ease;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    cursor: pointer; position: relative;
+    box-shadow: 0 24px 52px rgba(246,166,194,0.28), inset 0 2px 16px rgba(255,255,255,0.75);
     user-select: none;
   }
-  .mystery-box:active { transform: scale(0.96); }
-  .mystery-box.shaking { animation: boxShake 0.65s ease-in-out; }
+  .mystery-box.shaking { animation: boxShake 0.62s ease-in-out; }
   @keyframes boxShake {
     0%,100% { transform: rotate(0) scale(1); }
     15% { transform: rotate(-10deg) scale(1.05); }
@@ -309,136 +271,140 @@
   .box-ribbon-h, .box-ribbon-v { position: absolute; background: rgba(255,255,255,0.46); }
   .box-ribbon-h { width: 100%; height: 20px; top: 50%; transform: translateY(-50%); }
   .box-ribbon-v { height: 100%; width: 20px; left: 50%; transform: translateX(-50%); }
-  .box-q { position: relative; z-index: 2; font-size: 62px; font-weight: 700; color: #fff; text-shadow: 0 6px 20px rgba(130, 50, 88, 0.35); }
+  .box-q { position: relative; z-index: 2; font-size: 58px; font-weight: 700; color: #fff; text-shadow: 0 6px 18px rgba(130,50,88,0.35); }
   .box-label {
-    position: relative; z-index: 2; margin-top: 6px; font-size: 12.5px; letter-spacing: 2px;
-    color: #542840; font-weight: 600; background: rgba(255,255,255,0.8); padding: 4px 12px; border-radius: 999px;
+    position: relative; z-index: 2; margin-top: 6px; font-size: 12px; letter-spacing: 1.5px;
+    color: #542840; font-weight: 600; background: rgba(255,255,255,0.84); padding: 4px 12px; border-radius: 999px;
   }
   .gacha-result {
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid var(--border);
-    border-radius: 26px;
-    padding: 18px;
-    width: min(350px, 88vw);
-    backdrop-filter: blur(18px);
-    animation: popIn 0.42s cubic-bezier(0.22, 1.4, 0.36, 1);
+    display: none; flex-direction: column; align-items: center; text-align: center;
+    background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+    border-radius: 24px; padding: 16px; width: min(336px, 86vw);
+    animation: popIn 0.4s cubic-bezier(0.22, 1.4, 0.36, 1);
   }
   .gacha-result.show { display: flex; }
-  @keyframes popIn { from { opacity: 0; transform: scale(0.76); } to { opacity: 1; transform: scale(1); } }
-  .gacha-result img {
-    width: 100%; max-width: 260px; aspect-ratio: 3/4; object-fit: cover;
-    border-radius: 18px; box-shadow: 0 16px 38px rgba(0,0,0,0.4);
-  }
-  .gacha-result h3 { margin-top: 14px; font-size: 19px; color: #fff; }
-  .gacha-result p { margin-top: 6px; font-size: 13px; color: var(--muted); line-height: 1.55; }
-  .action-btn {
-    border: none; margin-top: 14px; padding: 11px 24px; border-radius: 999px;
-    font-size: 14px; font-weight: 600; cursor: pointer;
-    background: linear-gradient(135deg, #ffd4c4, #f5c98a); color: #24171f;
-    box-shadow: 0 10px 26px rgba(245, 201, 138, 0.32); transition: transform 0.2s ease;
-  }
-  .action-btn:active { transform: scale(0.96); }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.78); } to { opacity: 1; transform: scale(1); } }
+  .gacha-result img { width: 100%; max-width: 245px; aspect-ratio: 3/4; object-fit: cover; border-radius: 16px; }
+  .gacha-result h3 { margin-top: 12px; font-size: 18px; }
+  .gacha-result p { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
 
-  /* Mode 4: Polaroid */
+  /* 5. Soul Universe Quiz */
+  .quiz-card {
+    width: min(360px, 88vw); background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border); border-radius: 24px; padding: 20px; text-align: center;
+  }
+  .quiz-step { font-size: 11px; letter-spacing: 2.5px; color: var(--gold); margin-bottom: 8px; }
+  .quiz-q { font-size: 17px; font-weight: 600; line-height: 1.45; margin-bottom: 16px; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-opt {
+    border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: var(--text);
+    padding: 12px 14px; border-radius: 15px; font-size: 13.5px; text-align: left;
+    cursor: pointer; transition: all 0.2s ease;
+  }
+  .quiz-opt:hover, .quiz-opt:active { border-color: var(--gold); background: rgba(244, 212, 152, 0.16); transform: translateX(3px); }
+  .quiz-res img { width: 220px; aspect-ratio: 3/4; object-fit: cover; border-radius: 18px; box-shadow: 0 14px 34px rgba(0,0,0,0.45); }
+  .match-score {
+    display: inline-block; margin-top: 10px; padding: 4px 12px; border-radius: 999px;
+    background: linear-gradient(135deg, #ffe2a8, #f7a6c4); color: #241520; font-size: 12px; font-weight: 700;
+  }
+  .quiz-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
+  .quiz-tags span { font-size: 11.5px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.1); color: #ffe7dc; }
+
+  /* 6. 3x3 Sliding Puzzle */
+  .puzzle-hud {
+    display: flex; gap: 14px; margin-bottom: 10px; font-size: 12.5px; color: var(--gold);
+  }
+  .puzzle-board {
+    position: relative; width: min(318px, 82vw); aspect-ratio: 3 / 4;
+    border-radius: 18px; overflow: hidden; background: #14101c;
+    border: 2px solid rgba(255,255,255,0.2); box-shadow: 0 20px 50px rgba(0,0,0,0.52);
+    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 3px; padding: 3px;
+  }
+  .puzzle-tile {
+    border-radius: 8px; background-size: 300% 300%; cursor: pointer;
+    transition: transform 0.14s ease, opacity 0.15s ease;
+    position: relative;
+  }
+  .puzzle-tile:active { transform: scale(0.95); }
+  .puzzle-tile.empty { background: rgba(255,255,255,0.03) !important; cursor: default; }
+  .puzzle-peek {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+  }
+  .puzzle-peek.show { opacity: 0.94; }
+
+  /* 7. Polaroid */
   .polaroid-frame {
-    width: min(326px, 84vw);
-    background: #fcfaf7;
-    padding: 15px 15px 46px;
-    border-radius: 10px;
-    box-shadow: 0 26px 60px rgba(0,0,0,0.55);
-    color: #2c2422;
-    text-align: center;
-    cursor: pointer;
-    transition: transform 0.14s ease;
-    touch-action: none;
+    width: min(320px, 82vw); background: #fcfaf7; padding: 14px 14px 44px; border-radius: 10px;
+    box-shadow: 0 24px 56px rgba(0,0,0,0.55); color: #2c2422; text-align: center;
+    cursor: pointer; transition: transform 0.14s ease; touch-action: none;
   }
-  .polaroid-photo-box {
-    width: 100%; aspect-ratio: 3/3.65; background: #17151a;
-    overflow: hidden; border-radius: 4px;
-  }
+  .polaroid-photo-box { width: 100%; aspect-ratio: 3/3.65; background: #17151a; overflow: hidden; border-radius: 4px; }
   .polaroid-photo-box img { width: 100%; height: 100%; object-fit: cover; transition: filter 0.22s ease; }
-  .polaroid-caption { margin-top: 14px; font-size: 16px; font-weight: 600; letter-spacing: 2px; }
-  .polaroid-sub { margin-top: 4px; font-size: 11px; color: #7c6f6a; letter-spacing: 1px; }
-  .dev-bar {
-    width: min(326px, 84vw); height: 7px; background: rgba(255,255,255,0.12);
-    border-radius: 999px; overflow: hidden; margin-top: 14px;
-  }
+  .polaroid-caption { margin-top: 12px; font-size: 16px; font-weight: 600; letter-spacing: 2px; }
+  .polaroid-sub { margin-top: 4px; font-size: 11px; color: #7c6f6a; }
+  .dev-bar { width: min(320px, 82vw); height: 7px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; margin-top: 12px; }
   .dev-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ffbfa8, #f7d996); transition: width 0.14s linear; }
 
-  /* Mode 5: Stickers + Keepsake Poster */
+  /* 8. Stickers + Poster */
   .sticker-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(88px, 146px));
-    gap: 12px;
-    justify-content: center;
-    width: 100%;
+    display: grid; grid-template-columns: repeat(3, minmax(86px, 136px));
+    gap: 10px; justify-content: center; width: 100%;
   }
   .sticker-tile {
-    background: rgba(255, 255, 255, 0.96);
-    border: none;
-    border-radius: 20px;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    cursor: pointer;
-    color: #35292d;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
-    transition: transform 0.22s cubic-bezier(0.22, 1.5, 0.36, 1);
+    background: rgba(255,255,255,0.96); border: none; border-radius: 18px; padding: 9px;
+    display: flex; flex-direction: column; align-items: center; cursor: pointer; color: #35292d;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.28); transition: transform 0.2s ease;
   }
-  .sticker-tile:hover { transform: translateY(-5px) scale(1.04); }
+  .sticker-tile:active { transform: scale(0.95); }
   .sticker-tile img { width: 100%; aspect-ratio: 1/1; object-fit: contain; }
-  .sticker-tile span { margin-top: 5px; font-size: 12px; font-weight: 600; }
+  .sticker-tile span { margin-top: 4px; font-size: 11.5px; font-weight: 600; }
+  .poster-section { margin-top: 24px; width: min(420px, 88vw); text-align: center; }
+  .poster-section h3 { font-size: 14.5px; color: var(--gold); letter-spacing: 2px; margin-bottom: 10px; }
+  .poster-card { width: 100%; border-radius: 16px; box-shadow: 0 18px 46px rgba(0,0,0,0.48); display: block; cursor: pointer; }
 
-  .poster-section {
-    margin-top: 28px;
-    width: min(460px, 90vw);
-    text-align: center;
-  }
-  .poster-section h3 {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--gold);
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-  }
-  .poster-card {
-    width: 100%;
-    border-radius: 18px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-    display: block;
-    cursor: pointer;
-  }
-
-  /* Lightbox Modal for long-press saving on mobile */
+  /* Modals */
   .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(8, 6, 12, 0.84);
+    position: fixed; inset: 0; background: rgba(8,6,12,0.84);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    display: none; align-items: center; justify-content: center;
-    z-index: 50; padding: 20px;
+    display: none; align-items: center; justify-content: center; z-index: 60; padding: 20px;
   }
   .modal-backdrop.open { display: flex; }
   .modal-box {
-    background: #fff; color: #2b2125; border-radius: 24px; padding: 22px;
-    max-width: 340px; width: 100%; text-align: center;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    background: #fff; color: #2b2125; border-radius: 24px; padding: 20px;
+    max-width: 340px; width: 100%; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,0.48);
   }
-  .modal-box img { max-width: 100%; max-height: 55vh; object-fit: contain; border-radius: 12px; }
-  .modal-box h4 { margin-top: 10px; font-size: 17px; }
-  .modal-box p { margin-top: 6px; font-size: 12.5px; color: #74666b; line-height: 1.5; }
-  .modal-actions { display: flex; gap: 10px; justify-content: center; margin-top: 16px; }
-  .modal-btn {
-    border: none; padding: 9px 18px; border-radius: 999px; font-size: 13px;
-    font-weight: 600; cursor: pointer; text-decoration: none;
-  }
+  .modal-box img { max-width: 100%; max-height: 54vh; object-fit: contain; border-radius: 12px; }
+  .modal-box h4 { margin-top: 10px; font-size: 16.5px; }
+  .modal-box p { margin-top: 6px; font-size: 12.5px; color: #6f6166; line-height: 1.55; }
+  .modal-actions { display: flex; gap: 10px; justify-content: center; margin-top: 14px; }
+  .modal-btn { border: none; padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; }
   .modal-btn.primary { background: linear-gradient(135deg, #ffd4c4, #f5c98a); color: #24171f; }
   .modal-btn.ghost { background: #f2ecee; color: #54464b; }
 
-  #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 20; }
+  /* Wax-seal letter modal */
+  .letter-paper {
+    background: linear-gradient(160deg, #fffaf4, #f9efe5);
+    color: #3a2d2b;
+    border-radius: 22px;
+    padding: 26px 22px;
+    max-width: 340px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 26px 65px rgba(0,0,0,0.55);
+    border: 1px solid rgba(215, 175, 140, 0.45);
+  }
+  .wax-seal {
+    width: 48px; height: 48px; border-radius: 50%; margin: 0 auto 12px;
+    background: radial-gradient(circle at 35% 30%, #f28b9c, #c44a62);
+    color: #fff6f2; font-size: 20px; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 16px rgba(196, 74, 98, 0.35);
+  }
+  .letter-paper h3 { font-size: 18px; margin-bottom: 10px; letter-spacing: 1.5px; }
+  .letter-paper p { font-size: 13.5px; line-height: 1.8; color: #594642; text-align: left; }
+  .letter-sign { margin-top: 12px; text-align: right !important; font-style: italic; color: #9c796c !important; font-size: 12.5px !important; }
+
+  #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 30; }
 </style>
 </head>
 <body>
@@ -448,22 +414,28 @@
 <canvas id="confettiCanvas"></canvas>
 
 <header>
-  <div class="eyebrow">PARALLEL UNIVERSE STUDIO</div>
-  <h1>你的平行宇宙收藏馆</h1>
-  <p class="subtitle">3D 全息闪卡 · 卡点变身短片 · 抽隐藏款盲盒 · 专属表情包</p>
+  <div class="top-bar">
+    <span class="eyebrow">PARALLEL UNIVERSE</span>
+    <button class="letter-chip" id="openLetterBtn" type="button">💌 拆开彩蛋信封</button>
+  </div>
+  <h1>你的平行宇宙游乐园</h1>
+  <p class="subtitle">7 重画风 · 秒播卡点短片 · 指尖星尘粒子 · 盲盒 & 性格测试</p>
 </header>
 
 <div class="tabs-wrap">
   <div class="tabs">
     <button class="tab-btn active" data-tab="holo">✨ 全息闪卡</button>
-    <button class="tab-btn" data-tab="video">🎬 卡点短片</button>
+    <button class="tab-btn" data-tab="video">🎬 秒播短片</button>
+    <button class="tab-btn" data-tab="particles">🌌 星尘粒子</button>
     <button class="tab-btn" data-tab="gacha">🎁 抽盲盒</button>
+    <button class="tab-btn" data-tab="quiz">🔮 灵魂测试</button>
+    <button class="tab-btn" data-tab="puzzle">🧩 拼图挑战</button>
     <button class="tab-btn" data-tab="polaroid">📸 拍立得</button>
     <button class="tab-btn" data-tab="stickers">🧸 表情包</button>
   </div>
 </div>
 
-<!-- Panel 1: 3D Holographic Card -->
+<!-- 1. 3D Holographic Card -->
 <section id="tab-holo" class="panel active">
   <div class="holo-stage">
     <div class="holo-card" id="holoCard">
@@ -485,62 +457,109 @@
   </div>
   <div class="card-selector" id="cardSelector"></div>
   <button class="gyro-btn" id="gyroBtn" type="button">📱 开启手机倾斜陀螺仪联动</button>
-  <p class="hint">💡 手指在卡片上滑动（或电脑移动鼠标）即可体验 3D 全息镭射流光</p>
+  <p class="hint">💡 手指在卡片上滑动即可感受 3D 全息镭射反光，新增「像素 RPG」与「赛博霓虹」画风！</p>
 </section>
 
-<!-- Panel 2: Video Reel -->
+<!-- 2. Zero-Buffering 60fps Canvas + Web Audio MV -->
 <section id="tab-video" class="panel">
-  <div class="video-shell">
-    <video id="reelVideo" src="./assets/reel_web.mp4" poster="./assets/video_poster.jpg" controls playsinline webkit-playsinline preload="metadata"></video>
-    <div class="video-meta">
-      <h3>✨ 平行宇宙 · 卡点变身短片</h3>
-      <p>建议打开声音观看（19秒 · 原创 Lo-Fi 音乐盒卡点配乐）</p>
+  <div class="mv-stage">
+    <canvas id="mvCanvas"></canvas>
+    <div class="mv-center-play" id="mvPlayOverlay">
+      <div class="play-orb">▶</div>
+      <div class="mv-play-tip">点我 0 缓冲秒播 · 7大宇宙卡点变身 MV</div>
     </div>
   </div>
+  <div class="mv-controls">
+    <div class="mv-progress-row">
+      <span id="mvCurTime">0:00</span>
+      <input class="mv-slider" id="mvSlider" type="range" min="0" max="1000" value="0" />
+      <span id="mvTotTime">0:21</span>
+    </div>
+    <div class="btn-row">
+      <button class="action-btn" id="mvToggleBtn" type="button" style="margin-top:0;padding:8px 18px;">▶ 播放 MV</button>
+      <button class="ghost-btn active" data-bgm="0" type="button">🎵 音乐盒</button>
+      <button class="ghost-btn" data-bgm="1" type="button">🌙 午夜Lo-Fi</button>
+      <button class="ghost-btn" data-bgm="2" type="button">⚡ 元气快闪</button>
+    </div>
+  </div>
+  <p class="hint">✨ 实时引擎现场渲染 + 现场合成原创 BGM，0 流量等待、微信里秒开绝不卡顿！（记得开手机声音）</p>
 </section>
 
-<!-- Panel 3: Blind Box Gacha -->
+<!-- 3. Magic Stardust Particle Portrait -->
+<section id="tab-particles" class="panel">
+  <div class="particle-shell">
+    <canvas id="particleCanvas"></canvas>
+    <div class="particle-badge" id="particleBadge">✨ 1,800 颗星尘 · 用手指划散银河试试</div>
+  </div>
+  <div class="btn-row" id="particleSwitcher"></div>
+  <div class="btn-row">
+    <button class="action-btn" id="explodeBtn" type="button" style="margin-top:0;">💥 星爆打散重组</button>
+  </div>
+  <p class="hint">🌌 用手指在画布上划过，星光粒子会随指尖飞舞再重新聚合成画像；点上方按钮可看粒子实时变身！</p>
+</section>
+
+<!-- 4. Blind Box Gacha -->
 <section id="tab-gacha" class="panel">
-  <div class="gacha-wrap">
-    <div class="mystery-box" id="mysteryBox" title="点击拆盲盒">
-      <div class="box-ribbon-h"></div>
-      <div class="box-ribbon-v"></div>
-      <div class="box-q">?</div>
-      <div class="box-label">点击拆开盲盒 ✨</div>
-    </div>
-    <div class="gacha-result" id="gachaResult">
-      <img id="gachaImg" src="./assets/02_blindbox.jpg" alt="Drawn Universe" />
-      <h3 id="gachaTitle"></h3>
-      <p id="gachaFortune"></p>
-      <button class="action-btn" id="gachaAgain" type="button">再抽一枚 🎲</button>
-    </div>
+  <div class="collection-pill" id="collectProgress">图鉴进度：已收集 0 / 7 款平行宇宙</div>
+  <div class="mystery-box" id="mysteryBox">
+    <div class="box-ribbon-h"></div>
+    <div class="box-ribbon-v"></div>
+    <div class="box-q">?</div>
+    <div class="box-label">点击拆开盲盒 ✨</div>
+  </div>
+  <div class="gacha-result" id="gachaResult">
+    <img id="gachaImg" src="" alt="Drawn Universe" />
+    <h3 id="gachaTitle"></h3>
+    <p id="gachaFortune"></p>
+    <button class="action-btn" id="gachaAgain" type="button">再拆一枚 🎲</button>
   </div>
 </section>
 
-<!-- Panel 4: Polaroid Shake-to-Develop -->
+<!-- 5. Soul Universe Quiz -->
+<section id="tab-quiz" class="panel">
+  <div class="quiz-card" id="quizBox"></div>
+</section>
+
+<!-- 6. 3x3 Sliding Puzzle -->
+<section id="tab-puzzle" class="panel">
+  <div class="puzzle-hud">
+    <span id="puzzleSteps">步数：0</span>
+    <span id="puzzleTimer">用时：00:00</span>
+  </div>
+  <div class="puzzle-board" id="puzzleBoard">
+    <img class="puzzle-peek" id="puzzlePeek" src="" alt="Original" />
+  </div>
+  <div class="btn-row">
+    <button class="ghost-btn" id="peekBtn" type="button">👀 偷看原图</button>
+    <button class="ghost-btn" id="shuffleBtn" type="button">🔀 重新打乱</button>
+    <button class="ghost-btn" id="nextPuzzleImgBtn" type="button">🎨 换张画风</button>
+  </div>
+  <p class="hint">🧩 点击空格旁边的方块即可滑动，把 9 块拼回完整美图解锁彩带烟花！</p>
+</section>
+
+<!-- 7. Polaroid Shake-to-Develop -->
 <section id="tab-polaroid" class="panel">
   <div class="polaroid-frame" id="polaroidFrame">
-    <div class="polaroid-photo-box">
-      <img id="polaroidImg" src="./assets/03_hkfilm.jpg" alt="Polaroid" />
-    </div>
+    <div class="polaroid-photo-box"><img id="polaroidImg" src="" alt="Polaroid" /></div>
     <div class="polaroid-caption" id="polaroidCaption">90年代复古胶片</div>
-    <div class="polaroid-sub" id="polaroidStatus">点击下方快门，再滑动相纸加速显影</div>
+    <div class="polaroid-sub" id="polaroidStatus">点击下方快门，再搓动相纸加速显影</div>
   </div>
   <div class="dev-bar"><div class="dev-fill" id="devFill"></div></div>
   <button class="action-btn" id="shutterBtn" type="button">📸 按下快门 · 换一张拍立得</button>
 </section>
 
-<!-- Panel 5: Stickers + Keepsake Poster -->
+<!-- 8. Stickers & Poster (Lazy Loaded!) -->
 <section id="tab-stickers" class="panel">
   <div class="sticker-grid" id="stickerGrid"></div>
-  <p class="hint">💡 点击任意表情包大图，手机端长按图片即可保存并添加到微信表情</p>
+  <p class="hint">💡 点击任意表情包放大，手机端长按图片即可保存并添加到微信表情</p>
   <div class="poster-section">
     <h3>✦ 四联拍立得纪念海报 ✦</h3>
-    <img class="poster-card" id="posterCard" src="./assets/06_polaroid_collage.jpg" alt="平行宇宙四联纪念海报" />
-    <p class="hint">长按海报或点击放大即可保存高清壁纸</p>
+    <img class="poster-card" id="posterCard" alt="平行宇宙四联纪念海报" />
+    <p class="hint">点击放大或长按海报即可保存高清壁纸</p>
   </div>
 </section>
 
+<!-- Save Preview Modal -->
 <div class="modal-backdrop" id="saveModal">
   <div class="modal-box">
     <img id="modalImg" src="" alt="Preview" />
@@ -553,52 +572,78 @@
   </div>
 </div>
 
+<!-- Wax-Seal Easter Egg Letter -->
+<div class="modal-backdrop" id="letterModal">
+  <div class="letter-paper">
+    <div class="wax-seal">✦</div>
+    <h3>来自平行宇宙的一封信</h3>
+    <p>嗨，当你打开这个小网页的时候，这张照片已经在 7 个不同的平行宇宙里悄悄闪闪发光啦：<br><br>
+    在落日樱花的动漫夏天、在藏满好运的潮玩盲盒里、在雨夜霓虹的 90 年代港片、在星光点点的像素掌机、在赛博流光的未来都市……<br><br>
+    但不管是哪一个宇宙，最耀眼、最独一无二的，永远都是现实世界里此刻正在看屏幕的你。愿你今天心情像星尘一样轻盈 ✨</p>
+    <p class="letter-sign">—— 你的平行宇宙收藏馆</p>
+    <button class="action-btn" id="closeLetterBtn" type="button">收下这份好运 💫</button>
+  </div>
+</div>
+
 <script>
+const CDN_FALLBACK = 'https://fastly.jsdelivr.net/gh/a1904557576-bit/starlight-card-9x4m@main/';
+
 const UNIVERSES = [
   {
-    src: './assets/01_anime.jpg',
-    rarity: 'SSR · 剧场版',
-    no: 'NO.001',
-    title: '日系治愈动漫',
-    en: 'ANIME FILM UNIVERSE',
+    id: 'anime', src: './assets/01_anime.jpg', thumb: './assets/thumbs/01_anime.jpg',
+    rarity: 'SSR · 剧场版', no: 'NO.001', title: '日系治愈动漫', short: '动漫',
+    en: 'ANIME FILM', accent: '#ffc2b8',
     quote: '落日微风与樱花偏爱的夏天，每一帧都是电影剧照。',
-    fortune: '✨ 抽中【动漫宇宙】隐藏款：愿你今天遇到像落日微风一样温柔的好消息！'
+    fortune: '✨ 抽中【动漫宇宙】：愿你今天遇到像落日微风一样温柔的好消息！',
+    tags: ['#落日浪漫主义', '#自带治愈滤镜', '#樱花偏爱体']
   },
   {
-    src: './assets/02_blindbox.jpg',
-    rarity: 'SP · 隐藏款',
-    no: 'NO.002',
-    title: 'Q版潮玩盲盒',
-    en: 'BLIND BOX COLLECTIBLE',
+    id: 'blindbox', src: './assets/02_blindbox.jpg', thumb: './assets/thumbs/02_blindbox.jpg',
+    rarity: 'SP · 隐藏款', no: 'NO.002', title: 'Q版潮玩盲盒', short: '盲盒',
+    en: 'BLIND BOX TOY', accent: '#ffd79e',
     quote: '千分之一概率拆出的桌面限定可爱，自带柔光气场。',
-    fortune: '🧸 抽中【潮玩隐藏款】：幸运值 +999%，今天的可爱程度严重超标！'
+    fortune: '🧸 抽中【潮玩隐藏款】：幸运值 +999%，今天的可爱程度严重超标！',
+    tags: ['#隐藏款好运体', '#软萌甜度满分', '#桌面小太阳']
   },
   {
-    src: './assets/03_hkfilm.jpg',
-    rarity: 'SSR · 35mm',
-    no: 'NO.003',
-    title: '90年代复古胶片',
-    en: '90s HONG KONG CINEMA',
+    id: 'hkfilm', src: './assets/03_hkfilm.jpg', thumb: './assets/thumbs/03_hkfilm.jpg',
+    rarity: 'SSR · 35mm', no: 'NO.003', title: '90年代复古胶片', short: '港风',
+    en: '90s HK CINEMA', accent: '#8ee0c6',
     quote: '雨夜窗外的霓虹柔焦，像王家卫电影里最心动的一秒。',
-    fortune: '🎞️ 抽中【胶片电影宇宙】：自带主角光环的一天，随手定格都是大片。'
+    fortune: '🎞️ 抽中【港风胶片宇宙】：自带主角光环的一天，随手定格都是大片。',
+    tags: ['#氛围感天花板', '#复古电影女主', '#温柔故事感']
   },
   {
-    src: './assets/04_oilpainting.jpg',
-    rarity: 'UR · 馆藏级',
-    no: 'NO.004',
-    title: '博物馆古典油画',
-    en: 'SALON FINE ART',
+    id: 'pixel', src: './assets/07_pixel.jpg', thumb: './assets/thumbs/07_pixel.jpg',
+    rarity: 'SSR · 16-Bit', no: 'NO.004', title: '复古像素 RPG', short: '像素',
+    en: 'RETRO PIXEL RPG', accent: '#c9b6ff',
+    quote: '月光与星辉织成的掌机梦境，点亮冒险旅途里的隐藏支线。',
+    fortune: '👾 抽中【像素掌机宇宙】：今日触发隐藏好运任务，快乐值直接拉满！',
+    tags: ['#星夜冒险家', '#复古浪漫玩家', '#高甜像素心动']
+  },
+  {
+    id: 'cyberpunk', src: './assets/08_cyberpunk.jpg', thumb: './assets/thumbs/08_cyberpunk.jpg',
+    rarity: 'UR · 霓虹版', no: 'NO.005', title: '赛博霓虹未来', short: '赛博',
+    en: 'NEON CYBERPUNK', accent: '#7ce8ff',
+    quote: '穿越 2099 年的樱粉霓虹雨夜，自带全息流光的酷甜气场。',
+    fortune: '🌌 抽中【赛博未来宇宙】：酷飒与甜美并存，今天所有难题一键通关！',
+    tags: ['#未来都市缪斯', '#全息流光气场', '#又甜又酷']
+  },
+  {
+    id: 'oil', src: './assets/04_oilpainting.jpg', thumb: './assets/thumbs/04_oilpainting.jpg',
+    rarity: 'UR · 馆藏级', no: 'NO.006', title: '博物馆古典油画', short: '油画',
+    en: 'FINE ART SALON', accent: '#f2ca88',
     quote: '十九世纪画室的金色暖光，将温柔永远封存于油彩笔触。',
-    fortune: '🎨 抽中【古典馆藏级】：优雅值拉满，今天适合喝一杯慢节奏的下午茶。'
+    fortune: '🎨 抽中【古典馆藏级】：优雅值拉满，今天适合喝一杯慢节奏的下午茶。',
+    tags: ['#名画级骨相', '#古典优雅光晕', '#岁月静好']
   },
   {
-    src: './assets/00_source_clean.jpg',
-    rarity: 'ORIGIN · 唯一',
-    no: 'NO.000',
-    title: '现实世界 · 本尊',
-    en: 'THE ORIGINAL SPARK',
+    id: 'origin', src: './assets/00_source_clean.jpg', thumb: './assets/thumbs/00_source_clean.jpg',
+    rarity: 'ORIGIN · 唯一', no: 'NO.000', title: '现实世界 · 本尊', short: '原图',
+    en: 'THE ORIGINAL', accent: '#f8d5ca',
     quote: '一切平行宇宙的起点，最真实的永远最耀眼。',
-    fortune: '💫 抽中【现实本尊卡】：无需滤镜，原本的你就是最珍贵的限定版！'
+    fortune: '💫 抽中【现实本尊卡】：无需滤镜，原本的你就是最珍贵的限定版！',
+    tags: ['#独一无二本尊', '#本色即满分', '#全宇宙原点']
   }
 ];
 
@@ -614,26 +659,128 @@ const STICKERS = [
   { file: './assets/stickers/sticker_09_milktea.png', label: '快乐奶茶' }
 ];
 
-// Tabs + pause video when switching away
-const reelVideo = document.getElementById('reelVideo');
+// Smart cached image loader with jsDelivr fallback (works cleanly with Canvas!)
+const imgCache = new Map();
+function loadUniverseImg(u) {
+  if (imgCache.has(u.id)) return imgCache.get(u.id);
+  const p = new Promise(resolve => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = () => {
+      const fb = new Image();
+      fb.crossOrigin = 'anonymous';
+      fb.onload = () => resolve(fb);
+      fb.onerror = () => resolve(img);
+      fb.src = CDN_FALLBACK + u.src.replace('./', '');
+    };
+    img.src = u.src;
+  });
+  imgCache.set(u.id, p);
+  return p;
+}
+// Background gentle prefetch after first paint (1 by 1 so initial screen stays instant!)
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    for (const u of UNIVERSES) { await loadUniverseImg(u); }
+  }, 500);
+});
+
+// Shared Audio + Confetti
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function ensureAudio() {
+  if (!audioCtx && AudioCtx) audioCtx = new AudioCtx();
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function playTone(freqs, dur = 0.24, vol = 0.10) {
+  try {
+    const ac = ensureAudio();
+    if (!ac) return;
+    freqs.forEach((f, idx) => {
+      const osc = ac.createOscillator(), g = ac.createGain();
+      osc.type = 'sine'; osc.frequency.value = f;
+      const t0 = ac.currentTime + idx * 0.055;
+      g.gain.setValueAtTime(0.001, t0);
+      g.gain.exponentialRampToValueAtTime(vol, t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g); g.connect(ac.destination);
+      osc.start(t0); osc.stop(t0 + dur + 0.03);
+    });
+  } catch (_) {}
+}
+
+const confettiCanvas = document.getElementById('confettiCanvas');
+const cCtx = confettiCanvas.getContext('2d');
+let confetti = [];
+function resizeConfetti() { confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight; }
+window.addEventListener('resize', resizeConfetti); resizeConfetti();
+function launchConfetti(count = 78) {
+  const colors = ['#ffb3c6', '#ffe5a5', '#a8e6cf', '#b5d8ff', '#ffffff'];
+  for (let i = 0; i < count; i++) {
+    confetti.push({
+      x: window.innerWidth / 2, y: window.innerHeight * 0.36,
+      vx: (Math.random() - 0.5) * 14, vy: -Math.random() * 11 - 3,
+      size: 5 + Math.random() * 6, color: colors[i % colors.length],
+      rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.25, life: 1.0
+    });
+  }
+}
+(function tickConfetti() {
+  cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+  confetti = confetti.filter(c => c.life > 0.02);
+  for (const c of confetti) {
+    c.x += c.vx; c.y += c.vy; c.vy += 0.28; c.rot += c.vr; c.life -= 0.013;
+    cCtx.save(); cCtx.globalAlpha = Math.max(0, c.life);
+    cCtx.translate(c.x, c.y); cCtx.rotate(c.rot);
+    cCtx.fillStyle = c.color; cCtx.fillRect(-c.size/2, -c.size/3, c.size, c.size*0.65);
+    cCtx.restore();
+  }
+  requestAnimationFrame(tickConfetti);
+})();
+
+// Letter Easter Egg
+const letterModal = document.getElementById('letterModal');
+document.getElementById('openLetterBtn').addEventListener('click', () => {
+  letterModal.classList.add('open');
+  playTone([523.25, 659.25, 783.99], 0.3, 0.08);
+});
+document.getElementById('closeLetterBtn').addEventListener('click', () => {
+  letterModal.classList.remove('open');
+  launchConfetti(42);
+});
+letterModal.addEventListener('click', e => { if (e.target === letterModal) letterModal.classList.remove('open'); });
+
+// Tabs Router
+let currentTab = 'holo';
+let stickersBuilt = false;
+let polaroidInit = false;
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => {
+    const tab = btn.dataset.tab;
+    currentTab = tab;
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
     btn.classList.add('active');
-    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-    if (btn.dataset.tab !== 'video' && reelVideo && !reelVideo.paused) {
-      reelVideo.pause();
-    }
+    document.getElementById('tab-' + tab).classList.add('active');
+    if (tab !== 'video') stopMV();
+    if (tab === 'video') initMVPreview();
+    if (tab === 'particles') startParticles();
+    if (tab === 'puzzle') ensurePuzzleReady();
+    if (tab === 'polaroid' && !polaroidInit) { polaroidInit = true; initPolaroid(); }
+    if (tab === 'stickers' && !stickersBuilt) { stickersBuilt = true; buildStickersLazy(); }
   });
 });
 
-// Mode 1: 3D Holo Card + Mobile Gyroscope
+// ================= 1. 3D HOLO CARD =================
 const holoCard = document.getElementById('holoCard');
 const selector = document.getElementById('cardSelector');
 function selectCard(idx) {
   const u = UNIVERSES[idx];
-  document.getElementById('holoImg').src = u.src;
+  const imgEl = document.getElementById('holoImg');
+  imgEl.style.opacity = '0.45';
+  loadUniverseImg(u).then(loaded => { imgEl.src = loaded.src; imgEl.style.opacity = '1'; });
   document.getElementById('holoRarity').textContent = u.rarity;
   document.getElementById('holoNo').textContent = u.no;
   document.getElementById('holoTitle').textContent = u.title;
@@ -645,120 +792,485 @@ UNIVERSES.forEach((u, i) => {
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'thumb-btn' + (i === 0 ? ' active' : '');
-  btn.innerHTML = `<img src="${u.src}" alt="" /><span>${u.title}</span>`;
+  btn.innerHTML = `<img src="${u.thumb}" alt="" /><span>${u.short}</span>`;
   btn.addEventListener('click', () => selectCard(i));
   selector.appendChild(btn);
 });
 function applyTilt(px, py) {
-  const rx = (0.5 - py) * 24;
-  const ry = (px - 0.5) * 26;
-  holoCard.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) scale(1.03)`;
+  holoCard.style.transform = `rotateX(${(0.5 - py) * 24}deg) rotateY(${(px - 0.5) * 26}deg) scale(1.03)`;
   holoCard.style.setProperty('--mx', `${px * 100}%`);
   holoCard.style.setProperty('--my', `${py * 100}%`);
-  holoCard.style.setProperty('--glare', '0.80');
+  holoCard.style.setProperty('--glare', '0.82');
 }
-function handlePointerTilt(clientX, clientY) {
-  const rect = holoCard.getBoundingClientRect();
-  const px = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-  const py = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
-  applyTilt(px, py);
+function handlePointerTilt(x, y) {
+  const r = holoCard.getBoundingClientRect();
+  applyTilt(Math.max(0, Math.min(1, (x - r.left)/r.width)), Math.max(0, Math.min(1, (y - r.top)/r.height)));
 }
-function resetTilt() {
-  holoCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
-  holoCard.style.setProperty('--glare', '0.32');
-}
+function resetTilt() { holoCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)'; holoCard.style.setProperty('--glare', '0.32'); }
 holoCard.addEventListener('mousemove', e => handlePointerTilt(e.clientX, e.clientY));
 holoCard.addEventListener('mouseleave', resetTilt);
-holoCard.addEventListener('touchmove', e => {
-  if (e.touches[0]) { e.preventDefault(); handlePointerTilt(e.touches[0].clientX, e.touches[0].clientY); }
-}, { passive: false });
+holoCard.addEventListener('touchmove', e => { if (e.touches[0]) { e.preventDefault(); handlePointerTilt(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false });
 holoCard.addEventListener('touchend', resetTilt);
-
-// Optional phone tilt gyroscope
 const gyroBtn = document.getElementById('gyroBtn');
 if (window.DeviceOrientationEvent && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
   gyroBtn.classList.add('visible');
   gyroBtn.addEventListener('click', async () => {
     try {
       if (typeof DeviceOrientationEvent.requestPermission === 'function') {
-        const res = await DeviceOrientationEvent.requestPermission();
-        if (res !== 'granted') return;
+        if (await DeviceOrientationEvent.requestPermission() !== 'granted') return;
       }
       window.addEventListener('deviceorientation', e => {
         if (e.gamma == null || e.beta == null) return;
-        const px = Math.max(0, Math.min(1, (e.gamma + 30) / 60));
-        const py = Math.max(0, Math.min(1, (e.beta - 15) / 60));
-        applyTilt(px, py);
+        applyTilt(Math.max(0, Math.min(1, (e.gamma + 30)/60)), Math.max(0, Math.min(1, (e.beta - 15)/60)));
       });
-      gyroBtn.textContent = '✨ 陀螺仪已开启，轻轻晃动手机试试！';
+      gyroBtn.textContent = '✨ 陀螺仪已开启，晃动手机试试！';
     } catch (_) {}
   });
 }
 
-// Gentle Web Audio chime
-const AudioCtx = window.AudioContext || window.webkitAudioContext;
-let audioCtx = null;
-function playTone(freqs, dur = 0.25) {
-  try {
-    if (!audioCtx) audioCtx = new AudioCtx();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    freqs.forEach((f, idx) => {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = f;
-      const t0 = audioCtx.currentTime + idx * 0.055;
-      gain.gain.setValueAtTime(0.001, t0);
-      gain.gain.exponentialRampToValueAtTime(0.11, t0 + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(t0); osc.stop(t0 + dur + 0.02);
-    });
-  } catch (_) {}
+// ================= 2. ZERO-BUFFERING 60FPS CANVAS + WEB AUDIO MV =================
+const mvCanvas = document.getElementById('mvCanvas');
+const mvCtx = mvCanvas.getContext('2d');
+const mvPlayOverlay = document.getElementById('mvPlayOverlay');
+const mvToggleBtn = document.getElementById('mvToggleBtn');
+const mvSlider = document.getElementById('mvSlider');
+const mvCurTime = document.getElementById('mvCurTime');
+const mvTotTime = document.getElementById('mvTotTime');
+
+// MV sequence: Origin -> 6 stylized universes -> Rapid Montage -> Grand Finale!
+const MV_ORDER = [6, 0, 1, 2, 3, 4, 5]; // origin, anime, blindbox, hkfilm, pixel, cyberpunk, oil
+const MV_STYLES = [
+  { bpm: 100, wave: 'sine', bell: 0.085, name: '音乐盒' },
+  { bpm: 92,  wave: 'triangle', bell: 0.06, name: '午夜Lo-Fi' },
+  { bpm: 116, wave: 'sine', bell: 0.10, name: '元气快闪' }
+];
+let mvStyleIdx = 0;
+let mvPlaying = false;
+let mvElapsed = 0;
+let mvLastTs = 0;
+let mvRaf = 0;
+let mvBeatTimer = null;
+let mvLastStep = -1;
+let mvImgs = [];
+const mvSparkles = Array.from({ length: 34 }, (_, i) => ({
+  x: (i * 73) % 100 / 100, y: (i * 41) % 100 / 100,
+  r: 1.5 + (i % 4) * 1.1, spd: 0.03 + (i % 5) * 0.012, ph: i * 0.7
+}));
+
+function mvBarDur() { return (60 / MV_STYLES[mvStyleIdx].bpm) * 4; }
+function mvTotalDur() { return mvBarDur() * 9; } // 7 scenes + 1 rapid montage + 1 finale
+
+function resizeMV() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  mvCanvas.width = 540 * dpr;
+  mvCanvas.height = 912 * dpr;
+  mvCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+resizeMV();
+
+function drawCoverImg(ctx, img, x, y, w, h, zoom = 1.0, panX = 0) {
+  if (!img || !img.naturalWidth) return;
+  const s = Math.max(w / img.naturalWidth, h / img.naturalHeight) * zoom;
+  const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  ctx.drawImage(img, x + (w - dw)/2 + panX, y + (h - dh)/2, dw, dh);
+  ctx.restore();
+}
+function roundRectPath(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x+r, y); ctx.arcTo(x+w, y, x+w, y+h, r); ctx.arcTo(x+w, y+h, x, y+h, r);
+  ctx.arcTo(x, y+h, x, y, r); ctx.arcTo(x, y, x+w, y, r); ctx.closePath();
+}
+function easeOutCubic(x) { const t = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - t, 3); }
+
+function renderMVFrame(t) {
+  const W = 540, H = 912;
+  const barDur = mvBarDur();
+  const total = mvTotalDur();
+  const barIdx = Math.min(8, Math.floor(t / barDur));
+  const localT = t - barIdx * barDur;
+
+  mvCtx.clearRect(0, 0, W, H);
+  // Smooth velvet gradient base
+  const g = mvCtx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#20162b'); g.addColorStop(0.5, '#15101d'); g.addColorStop(1, '#1c1322');
+  mvCtx.fillStyle = g; mvCtx.fillRect(0, 0, W, H);
+
+  if (barIdx < 7) {
+    const uIdx = MV_ORDER[barIdx];
+    const u = UNIVERSES[uIdx];
+    const img = mvImgs[uIdx];
+    const p = localT / barDur;
+    const ep = easeOutCubic(localT / 0.38);
+
+    // Soft blurred tinted backdrop
+    if (img && img.naturalWidth) {
+      mvCtx.save();
+      mvCtx.globalAlpha = 0.28;
+      drawCoverImg(mvCtx, img, 0, 0, W, H, 1.18 + p * 0.06);
+      mvCtx.restore();
+    }
+    mvCtx.fillStyle = 'rgba(14, 10, 20, 0.56)';
+    mvCtx.fillRect(0, 0, W, H);
+
+    // Top pill
+    mvCtx.save();
+    mvCtx.globalAlpha = ep;
+    roundRectPath(mvCtx, W/2 - 96, 46 + (1-ep)*14, 192, 30, 15);
+    mvCtx.fillStyle = 'rgba(255,255,255,0.12)'; mvCtx.fill();
+    mvCtx.strokeStyle = u.accent; mvCtx.lineWidth = 1.2; mvCtx.stroke();
+    mvCtx.fillStyle = '#fff'; mvCtx.font = '600 12px -apple-system, sans-serif'; mvCtx.textAlign = 'center';
+    mvCtx.fillText(barIdx === 0 ? 'ORIGIN · 00' : `UNIVERSE · 0${barIdx}`, W/2, 65 + (1-ep)*14);
+    mvCtx.restore();
+
+    // Hero card
+    const cw = 446, ch = 594;
+    const sc = 0.92 + 0.08 * ep;
+    const fy = Math.sin(t * 2.2) * 5;
+    mvCtx.save();
+    mvCtx.translate(W/2, 405 + fy);
+    mvCtx.scale(sc, sc);
+    mvCtx.shadowColor = 'rgba(0,0,0,0.55)'; mvCtx.shadowBlur = 32; mvCtx.shadowOffsetY = 14;
+    roundRectPath(mvCtx, -cw/2, -ch/2, cw, ch, 24);
+    mvCtx.fillStyle = '#1d1628'; mvCtx.fill();
+    mvCtx.shadowBlur = 0; mvCtx.shadowOffsetY = 0;
+    mvCtx.clip();
+    drawCoverImg(mvCtx, img, -cw/2, -ch/2, cw, ch, 1.02 + p * 0.07, (barIdx%2?1:-1)*(p-0.5)*14);
+    mvCtx.restore();
+    mvCtx.save();
+    mvCtx.translate(W/2, 405 + fy); mvCtx.scale(sc, sc);
+    roundRectPath(mvCtx, -cw/2, -ch/2, cw, ch, 24);
+    mvCtx.strokeStyle = 'rgba(255,255,255,0.34)'; mvCtx.lineWidth = 2; mvCtx.stroke();
+    mvCtx.restore();
+
+    // Bottom typography
+    mvCtx.save();
+    mvCtx.globalAlpha = ep;
+    mvCtx.textAlign = 'center';
+    mvCtx.fillStyle = '#fff'; mvCtx.font = '600 32px "PingFang SC", -apple-system, sans-serif';
+    mvCtx.fillText(u.title, W/2, 766 + (1-ep)*16);
+    mvCtx.fillStyle = u.accent; mvCtx.font = 'italic 14px Georgia, serif';
+    mvCtx.fillText(u.en, W/2, 796 + (1-ep)*16);
+    mvCtx.fillStyle = 'rgba(255,250,245,0.78)'; mvCtx.font = '400 15px "PingFang SC", sans-serif';
+    mvCtx.fillText(u.quote.slice(0, 18), W/2, 830 + (1-ep)*16);
+    mvCtx.restore();
+
+    // Beat flash on entry
+    if (localT < 0.28) {
+      mvCtx.fillStyle = `rgba(255,248,242,${Math.pow(1 - localT/0.28, 2) * 0.65})`;
+      mvCtx.fillRect(0, 0, W, H);
+    }
+  } else if (barIdx === 7) {
+    // High-energy 8-cut rapid beat-drop montage!
+    const stepDur = barDur / 8;
+    const step = Math.min(7, Math.floor(localT / stepDur));
+    const st = localT - step * stepDur;
+    const uIdx = [0, 1, 2, 3, 4, 5, 0, 1][step];
+    const u = UNIVERSES[uIdx];
+    drawCoverImg(mvCtx, mvImgs[uIdx], 0, 0, W, H, 1.18 - 0.14 * easeOutCubic(st / stepDur));
+    const lg = mvCtx.createLinearGradient(0, H - 240, 0, H);
+    lg.addColorStop(0, 'rgba(0,0,0,0)'); lg.addColorStop(1, 'rgba(10,6,14,0.78)');
+    mvCtx.fillStyle = lg; mvCtx.fillRect(0, H - 240, W, 240);
+    mvCtx.textAlign = 'center'; mvCtx.fillStyle = '#fff';
+    mvCtx.font = '600 34px "PingFang SC", sans-serif';
+    mvCtx.fillText(u.title, W/2, H - 96);
+    mvCtx.fillStyle = u.accent; mvCtx.font = '600 13px sans-serif';
+    mvCtx.fillText('WHICH UNIVERSE ARE YOU?', W/2, H - 64);
+    if (st < 0.11) {
+      mvCtx.fillStyle = `rgba(255,250,244,${(1 - st/0.11) * 0.6})`;
+      mvCtx.fillRect(0, 0, W, H);
+    }
+  } else {
+    // Grand 6-Universe Polaroid Collage Finale!
+    const ep = easeOutCubic(localT / 0.55);
+    mvCtx.fillStyle = '#181121'; mvCtx.fillRect(0, 0, W, H);
+    mvCtx.textAlign = 'center'; mvCtx.fillStyle = '#fff';
+    mvCtx.font = '600 32px "PingFang SC", sans-serif';
+    mvCtx.fillText('你的 6 重平行宇宙', W/2, 86);
+    mvCtx.fillStyle = '#f4d498'; mvCtx.font = 'italic 13px Georgia, serif';
+    mvCtx.fillText('SIX WORLDS · ONE RADIANT SOUL', W/2, 114);
+
+    const coords = [
+      [150, 260, -0.04], [390, 260, 0.04],
+      [150, 480,  0.03], [390, 480, -0.03],
+      [150, 700, -0.03], [390, 700, 0.03]
+    ];
+    for (let i = 0; i < 6; i++) {
+      const sp = easeOutCubic((localT - i * 0.06) / 0.42);
+      const [cx, cy, ang] = coords[i];
+      mvCtx.save();
+      mvCtx.globalAlpha = sp;
+      mvCtx.translate(cx, cy + (1-sp)*30);
+      mvCtx.rotate(ang);
+      roundRectPath(mvCtx, -98, -104, 196, 208, 10);
+      mvCtx.fillStyle = '#fcf9f5'; mvCtx.fill();
+      drawCoverImg(mvCtx, mvImgs[i], -88, -94, 176, 158, 1.03);
+      mvCtx.fillStyle = '#2d2322'; mvCtx.font = '600 13px "PingFang SC", sans-serif';
+      mvCtx.fillText(UNIVERSES[i].title, 0, 88);
+      mvCtx.restore();
+    }
+    mvCtx.fillStyle = 'rgba(255,248,242,0.88)'; mvCtx.font = '400 15px "PingFang SC", sans-serif';
+    mvCtx.fillText('无论在哪个宇宙，都一样闪闪发光 ✦', W/2, 858);
+    if (localT < 0.3) {
+      mvCtx.fillStyle = `rgba(255,250,244,${Math.pow(1-localT/0.3,2)*0.75})`;
+      mvCtx.fillRect(0, 0, W, H);
+    }
+  }
+
+  // Drifting sparkles
+  mvCtx.save();
+  for (const s of mvSparkles) {
+    const sy = ((s.y - t * s.spd) % 1 + 1) % 1 * H;
+    const sx = (s.x + Math.sin(t * 1.4 + s.ph) * 0.025) * W;
+    const a = 0.25 + 0.35 * Math.sin(t * 3 + s.ph);
+    mvCtx.fillStyle = `rgba(255,244,230,${a})`;
+    mvCtx.beginPath(); mvCtx.arc(sx, sy, s.r, 0, Math.PI * 2); mvCtx.fill();
+  }
+  mvCtx.restore();
+
+  // Progress bar UI update
+  const fmt = sec => `${Math.floor(sec/60)}:${String(Math.floor(sec%60)).padStart(2,'0')}`;
+  mvCurTime.textContent = fmt(t);
+  mvTotTime.textContent = fmt(total);
+  mvSlider.value = Math.round((t / total) * 1000);
 }
 
-// Confetti
-const canvas = document.getElementById('confettiCanvas');
-const ctx = canvas.getContext('2d');
-let confetti = [];
-function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-window.addEventListener('resize', resizeCanvas); resizeCanvas();
-function launchConfetti() {
-  const colors = ['#ffb3c6', '#ffe5a5', '#a8e6cf', '#b5d8ff', '#ffffff'];
-  for (let i = 0; i < 80; i++) {
-    confetti.push({
-      x: window.innerWidth / 2,
-      y: window.innerHeight * 0.36,
-      vx: (Math.random() - 0.5) * 13,
-      vy: -Math.random() * 11 - 3,
-      size: 5 + Math.random() * 6,
-      color: colors[i % colors.length],
-      rot: Math.random() * Math.PI * 2,
-      vr: (Math.random() - 0.5) * 0.24,
-      life: 1.0
-    });
-  }
-}
-function tickConfetti() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  confetti = confetti.filter(c => c.life > 0.02);
-  for (const c of confetti) {
-    c.x += c.vx; c.y += c.vy; c.vy += 0.28; c.rot += c.vr; c.life -= 0.013;
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, c.life);
-    ctx.translate(c.x, c.y);
-    ctx.rotate(c.rot);
-    ctx.fillStyle = c.color;
-    ctx.fillRect(-c.size / 2, -c.size / 3, c.size, c.size * 0.65);
-    ctx.restore();
-  }
-  requestAnimationFrame(tickConfetti);
-}
-tickConfetti();
+// Live Web Audio Beat Synthesizer synced to MV time!
+const CHORDS = [
+  [53,57,60,64], [52,55,59,62], [50,53,57,60], [48,52,55,59],
+  [53,57,60,64], [55,59,62,65], [45,52,55,59], [55,59,62,67], [48,55,59,64]
+];
+const MEL = [76,79,81,79, 79,76,74,71, 72,76,77,76, 76,79,81,84];
+function midiFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+function triggerMVStep(step) {
+  const ac = ensureAudio(); if (!ac) return;
+  const st = MV_STYLES[mvStyleIdx];
+  const bar = Math.floor(step / 8) % 9;
+  const beatInBar = step % 8; // 8th-note grid
+  const now = ac.currentTime;
 
-// Mode 3: Blind Box
+  // Chord pad on beat 1 of each bar
+  if (beatInBar === 0) {
+    CHORDS[bar].forEach((m, i) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = st.wave; o.frequency.value = midiFreq(m);
+      g.gain.setValueAtTime(0.001, now + i * 0.02);
+      g.gain.exponentialRampToValueAtTime(0.048, now + i * 0.02 + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.0005, now + mvBarDur() * 0.96);
+      o.connect(g); g.connect(ac.destination);
+      o.start(now + i * 0.02); o.stop(now + mvBarDur());
+    });
+    // Sparkle chime on scene cut!
+    if (bar >= 1) {
+      [79, 84, 88].forEach((m, i) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sine'; o.frequency.value = midiFreq(m);
+        g.gain.setValueAtTime(0.001, now + i * 0.03);
+        g.gain.exponentialRampToValueAtTime(0.045, now + i * 0.03 + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0005, now + 0.45);
+        o.connect(g); g.connect(ac.destination);
+        o.start(now + i * 0.03); o.stop(now + 0.5);
+      });
+    }
+  }
+  // Sparkling melody note on quarter beats (or eighth notes in rapid montage!)
+  if (beatInBar % 2 === 0 || bar === 7) {
+    const m = MEL[(bar * 2 + Math.floor(beatInBar / 2)) % MEL.length] + (bar === 7 ? 5 : 0);
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.value = midiFreq(m);
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.exponentialRampToValueAtTime(st.bell, now + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0005, now + 0.42);
+    o.connect(g); g.connect(ac.destination);
+    o.start(now); o.stop(now + 0.46);
+  }
+  // Soft lo-fi kick on beats 1 & 3.5 (and every beat on rapid bar!)
+  if (bar >= 1 && (beatInBar === 0 || beatInBar === 5 || (bar === 7 && beatInBar % 2 === 0))) {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.setValueAtTime(135, now);
+    o.frequency.exponentialRampToValueAtTime(44, now + 0.14);
+    g.gain.setValueAtTime(0.18, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    o.connect(g); g.connect(ac.destination);
+    o.start(now); o.stop(now + 0.2);
+  }
+}
+
+async function ensureMVImgs() {
+  if (mvImgs.length === UNIVERSES.length) return;
+  mvImgs = await Promise.all(UNIVERSES.map(loadUniverseImg));
+}
+async function initMVPreview() {
+  await ensureMVImgs();
+  if (!mvPlaying) renderMVFrame(mvElapsed || 3.2);
+}
+function mvLoop(ts) {
+  if (!mvPlaying) return;
+  if (!mvLastTs) mvLastTs = ts;
+  const dt = Math.min(0.05, (ts - mvLastTs) / 1000);
+  mvLastTs = ts;
+  mvElapsed += dt;
+  const total = mvTotalDur();
+  if (mvElapsed >= total) {
+    mvElapsed = 0; mvLastStep = -1;
+  }
+  const stepDur = mvBarDur() / 8;
+  const curStep = Math.floor(mvElapsed / stepDur);
+  if (curStep !== mvLastStep) { mvLastStep = curStep; triggerMVStep(curStep); }
+  renderMVFrame(mvElapsed);
+  mvRaf = requestAnimationFrame(mvLoop);
+}
+async function startMV() {
+  ensureAudio();
+  await ensureMVImgs();
+  if (mvElapsed >= mvTotalDur() - 0.1) mvElapsed = 0;
+  mvPlaying = true; mvLastTs = 0; mvLastStep = -1;
+  mvPlayOverlay.classList.add('hidden');
+  mvToggleBtn.textContent = '⏸ 暂停 MV';
+  mvRaf = requestAnimationFrame(mvLoop);
+}
+function stopMV() {
+  mvPlaying = false;
+  cancelAnimationFrame(mvRaf);
+  mvPlayOverlay.classList.remove('hidden');
+  mvToggleBtn.textContent = '▶ 播放 MV';
+}
+mvPlayOverlay.addEventListener('click', startMV);
+mvToggleBtn.addEventListener('click', () => mvPlaying ? stopMV() : startMV());
+mvSlider.addEventListener('input', () => {
+  mvElapsed = (Number(mvSlider.value) / 1000) * mvTotalDur();
+  mvLastStep = -1;
+  renderMVFrame(mvElapsed);
+});
+document.querySelectorAll('[data-bgm]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-bgm]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    mvStyleIdx = Number(btn.dataset.bgm);
+    mvLastStep = -1;
+    if (mvPlaying) { mvLastTs = 0; }
+  });
+});
+
+// ================= 3. MAGIC STARDUST PARTICLE PORTRAIT =================
+const pCanvas = document.getElementById('particleCanvas');
+const pCtx = pCanvas.getContext('2d');
+const pBadge = document.getElementById('particleBadge');
+let pRunning = false, pRaf = 0, pCurrentIdx = 0;
+let particles = [];
+const pointer = { x: -999, y: -999, active: false };
+const PW = 340, PH = 453;
+
+function setupParticleCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  pCanvas.width = PW * dpr; pCanvas.height = PH * dpr;
+  pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+setupParticleCanvas();
+
+async function morphParticlesTo(idx, explodeFirst = false) {
+  pCurrentIdx = idx;
+  document.querySelectorAll('#particleSwitcher .ghost-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  pBadge.textContent = `✨ 正在凝聚【${UNIVERSES[idx].title}】星尘...`;
+  const img = await loadUniverseImg(UNIVERSES[idx]);
+  const off = document.createElement('canvas');
+  const cols = 42, rows = 56;
+  off.width = cols; off.height = rows;
+  const octx = off.getContext('2d');
+  drawCoverImg(octx, img, 0, 0, cols, rows, 1.0);
+  const data = octx.getImageData(0, 0, cols, rows).data;
+
+  const targets = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const k = (r * cols + c) * 4;
+      const R = data[k], G = data[k+1], B = data[k+2];
+      const tx = (c + 0.5) * (PW / cols);
+      const ty = (r + 0.5) * (PH / rows);
+      targets.push({ tx, ty, color: `rgb(${R},${G},${B})` });
+    }
+  }
+  if (particles.length === 0) {
+    particles = targets.map(t => ({
+      x: PW/2 + (Math.random()-0.5)*PW*1.3,
+      y: PH/2 + (Math.random()-0.5)*PH*1.3,
+      vx: 0, vy: 0, tx: t.tx, ty: t.ty, color: t.color,
+      sz: 3.1 + Math.random() * 1.2
+    }));
+  } else {
+    for (let i = 0; i < targets.length; i++) {
+      const p = particles[i], t = targets[i];
+      p.tx = t.tx; p.ty = t.ty; p.color = t.color;
+      if (explodeFirst) {
+        const ang = Math.random() * Math.PI * 2, spd = 6 + Math.random() * 12;
+        p.vx += Math.cos(ang) * spd; p.vy += Math.sin(ang) * spd;
+      }
+    }
+  }
+  pBadge.textContent = `✨ ${particles.length} 颗星尘 · 手指划过可打散银河`;
+}
+const pSwitcher = document.getElementById('particleSwitcher');
+UNIVERSES.forEach((u, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'ghost-btn' + (i === 0 ? ' active' : '');
+  b.textContent = u.short;
+  b.addEventListener('click', () => { playTone([659, 880], 0.2, 0.06); morphParticlesTo(i, true); });
+  pSwitcher.appendChild(b);
+});
+document.getElementById('explodeBtn').addEventListener('click', () => {
+  playTone([440, 660, 990], 0.28, 0.08);
+  for (const p of particles) {
+    const a = Math.random() * Math.PI * 2, s = 9 + Math.random() * 16;
+    p.vx += Math.cos(a) * s; p.vy += Math.sin(a) * s;
+  }
+});
+function setPtr(clientX, clientY) {
+  const r = pCanvas.getBoundingClientRect();
+  pointer.x = ((clientX - r.left) / r.width) * PW;
+  pointer.y = ((clientY - r.top) / r.height) * PH;
+  pointer.active = true;
+}
+pCanvas.addEventListener('mousemove', e => setPtr(e.clientX, e.clientY));
+pCanvas.addEventListener('mouseleave', () => { pointer.active = false; });
+pCanvas.addEventListener('touchmove', e => { if (e.touches[0]) { e.preventDefault(); setPtr(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false });
+pCanvas.addEventListener('touchstart', e => { if (e.touches[0]) setPtr(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+pCanvas.addEventListener('touchend', () => { pointer.active = false; });
+
+function particleTick() {
+  if (currentTab !== 'particles') { pRunning = false; return; }
+  pCtx.fillStyle = 'rgba(10, 7, 16, 0.28)';
+  pCtx.fillRect(0, 0, PW, PH);
+  for (let i = 0; i < particles.length; i++) {
+    const p = particles[i];
+    p.vx += (p.tx - p.x) * 0.075;
+    p.vy += (p.ty - p.y) * 0.075;
+    if (pointer.active) {
+      const dx = p.x - pointer.x, dy = p.y - pointer.y;
+      const d2 = dx*dx + dy*dy;
+      if (d2 < 3400 && d2 > 1) {
+        const f = (1 - Math.sqrt(d2)/58) * 14;
+        const inv = 1 / Math.sqrt(d2);
+        p.vx += dx * inv * f - dy * inv * f * 0.35;
+        p.vy += dy * inv * f + dx * inv * f * 0.35;
+      }
+    }
+    p.vx *= 0.80; p.vy *= 0.80;
+    p.x += p.vx; p.y += p.vy;
+    pCtx.fillStyle = p.color;
+    pCtx.fillRect(p.x - p.sz/2, p.y - p.sz/2, p.sz, p.sz);
+  }
+  pRaf = requestAnimationFrame(particleTick);
+}
+function startParticles() {
+  if (particles.length === 0) morphParticlesTo(0, false);
+  if (!pRunning) { pRunning = true; pRaf = requestAnimationFrame(particleTick); }
+}
+
+// ================= 4. BLIND BOX GACHA (7 Collectibles) =================
 const mysteryBox = document.getElementById('mysteryBox');
 const gachaResult = document.getElementById('gachaResult');
+const collected = new Set();
 let lastDraw = -1;
 function drawBlindBox() {
   mysteryBox.style.display = 'flex';
@@ -772,20 +1284,171 @@ function drawBlindBox() {
     if (idx === lastDraw) idx = (idx + 1) % UNIVERSES.length;
     lastDraw = idx;
     const u = UNIVERSES[idx];
+    collected.add(u.id);
+    document.getElementById('collectProgress').textContent =
+      collected.size === UNIVERSES.length
+        ? '👑 恭喜！7 / 7 全部平行宇宙图鉴集齐啦！'
+        : `图鉴进度：已收集 ${collected.size} / ${UNIVERSES.length} 款平行宇宙`;
     document.getElementById('gachaImg').src = u.src;
     document.getElementById('gachaTitle').textContent = `${u.rarity} · ${u.title}`;
     document.getElementById('gachaFortune').textContent = u.fortune;
     mysteryBox.style.display = 'none';
     gachaResult.classList.add('show');
     launchConfetti();
-  }, 660);
+  }, 620);
 }
 mysteryBox.addEventListener('click', drawBlindBox);
 document.getElementById('gachaAgain').addEventListener('click', drawBlindBox);
 
-// Mode 4: Polaroid
-let polIdx = 2;
-let devProgress = 100;
+// ================= 5. SOUL UNIVERSE QUIZ =================
+const QUIZ = [
+  {
+    q: '如果今天突然多出 3 小时自由时光，你最想躲在哪里？',
+    opts: [
+      { label: '🌸 落日微风吹过窗帘的海边咖啡馆', pick: [0, 5] },
+      { label: '🧸 摆满可爱手办和甜品的软萌房间', pick: [1, 3] },
+      { label: '🌧️ 下着小雨的霓虹街角深夜茶室', pick: [2, 4] }
+    ]
+  },
+  {
+    q: '捡到一台神奇的时光机，你会按下哪个颜色的按钮？',
+    opts: [
+      { label: '🎞️ 琥珀金按钮：回到温柔浪漫的 90 年代', pick: [2, 5] },
+      { label: '👾 星空紫按钮：跳进 16-bit 像素游戏世界', pick: [3, 1] },
+      { label: '⚡ 霓虹青按钮：穿越去 2099 年未来都市', pick: [4, 0] }
+    ]
+  },
+  {
+    q: '最后挑一杯今日限定魔法特调吧：',
+    opts: [
+      { label: '🍑 樱花白桃气泡苏打', pick: [0, 1] },
+      { label: '🌌 蓝柑紫罗兰银河冰美式', pick: [4, 3] },
+      { label: '🍮 焦糖伯爵红茶拿铁', pick: [5, 2] }
+    ]
+  }
+];
+const quizBox = document.getElementById('quizBox');
+let qStep = 0, qScores = [0,0,0,0,0,0];
+function renderQuiz() {
+  if (qStep < QUIZ.length) {
+    const item = QUIZ[qStep];
+    quizBox.innerHTML = `<div class="quiz-step">QUESTION 0${qStep+1} / 03</div><div class="quiz-q">${item.q}</div><div class="quiz-opts"></div>`;
+    const list = quizBox.querySelector('.quiz-opts');
+    item.opts.forEach(o => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'quiz-opt'; b.textContent = o.label;
+      b.addEventListener('click', () => {
+        playTone([587 + qStep * 110], 0.16, 0.08);
+        o.pick.forEach((uIdx, rank) => { qScores[uIdx] += (rank === 0 ? 3 : 1); });
+        qStep++; renderQuiz();
+      });
+      list.appendChild(b);
+    });
+  } else {
+    let best = 0;
+    for (let i = 1; i < 6; i++) if (qScores[i] > qScores[best]) best = i;
+    const u = UNIVERSES[best];
+    const pct = (95.4 + ((qScores[best] * 7 + best * 3) % 45) / 10).toFixed(1);
+    quizBox.innerHTML = `
+      <div class="quiz-res">
+        <div class="quiz-step">YOUR DESTINED UNIVERSE</div>
+        <img src="${u.src}" alt="${u.title}" />
+        <div><span class="match-score">灵魂契合度 ${pct}%</span></div>
+        <h3 style="margin-top:10px;font-size:20px;">${u.title}</h3>
+        <p style="margin-top:6px;font-size:13px;color:var(--muted);line-height:1.5;">${u.quote}</p>
+        <div class="quiz-tags">${u.tags.map(t => `<span>${t}</span>`).join('')}</div>
+        <button class="action-btn" id="quizRetry" type="button">🔄 换个答案再测一次</button>
+      </div>`;
+    launchConfetti(60);
+    playTone([523.25, 659.25, 783.99, 1046.5], 0.32, 0.09);
+    document.getElementById('quizRetry').addEventListener('click', () => {
+      qStep = 0; qScores = [0,0,0,0,0,0]; renderQuiz();
+    });
+  }
+}
+renderQuiz();
+
+// ================= 6. 3x3 SLIDING PUZZLE MINI-GAME =================
+const puzzleBoard = document.getElementById('puzzleBoard');
+const puzzlePeek = document.getElementById('puzzlePeek');
+let puzImgIdx = 0, puzArr = [0,1,2,3,4,5,6,7,8], puzSteps = 0, puzSec = 0, puzTimer = null, puzInit = false;
+
+function formatTime(s) { return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; }
+function shufflePuzzle() {
+  puzArr = [0,1,2,3,4,5,6,7,8];
+  let empty = 8, prev = -1;
+  // 42 valid random moves -> 100% mathematically solvable!
+  for (let step = 0; step < 42; step++) {
+    const r = Math.floor(empty / 3), c = empty % 3;
+    const nbrs = [];
+    if (r > 0) nbrs.push(empty - 3);
+    if (r < 2) nbrs.push(empty + 3);
+    if (c > 0) nbrs.push(empty - 1);
+    if (c < 2) nbrs.push(empty + 1);
+    const choices = nbrs.filter(n => n !== prev);
+    const pick = choices[Math.floor(Math.random() * choices.length)];
+    [puzArr[empty], puzArr[pick]] = [puzArr[pick], puzArr[empty]];
+    prev = empty; empty = pick;
+  }
+  puzSteps = 0; puzSec = 0;
+  clearInterval(puzTimer);
+  puzTimer = setInterval(() => {
+    if (currentTab === 'puzzle') {
+      puzSec++;
+      document.getElementById('puzzleTimer').textContent = '用时：' + formatTime(puzSec);
+    }
+  }, 1000);
+  document.getElementById('puzzleSteps').textContent = '步数：0';
+  document.getElementById('puzzleTimer').textContent = '用时：00:00';
+  renderPuzzle();
+}
+function renderPuzzle() {
+  const src = UNIVERSES[puzImgIdx].src;
+  puzzlePeek.src = src;
+  puzzleBoard.querySelectorAll('.puzzle-tile').forEach(el => el.remove());
+  puzArr.forEach((val, pos) => {
+    const tile = document.createElement('div');
+    tile.className = 'puzzle-tile' + (val === 8 ? ' empty' : '');
+    if (val !== 8) {
+      const r = Math.floor(val / 3), c = val % 3;
+      tile.style.backgroundImage = `url("${src}")`;
+      tile.style.backgroundPosition = `${c * 50}% ${r * 50}%`;
+      tile.addEventListener('click', () => moveTile(pos));
+    }
+    puzzleBoard.insertBefore(tile, puzzlePeek);
+  });
+}
+function moveTile(pos) {
+  const empty = puzArr.indexOf(8);
+  const r1 = Math.floor(pos/3), c1 = pos%3, r2 = Math.floor(empty/3), c2 = empty%3;
+  if (Math.abs(r1 - r2) + Math.abs(c1 - c2) !== 1) return;
+  [puzArr[pos], puzArr[empty]] = [puzArr[empty], puzArr[pos]];
+  puzSteps++;
+  document.getElementById('puzzleSteps').textContent = '步数：' + puzSteps;
+  playTone([620], 0.08, 0.06);
+  renderPuzzle();
+  if (puzArr.every((v, i) => v === i)) {
+    clearInterval(puzTimer);
+    launchConfetti(100);
+    playTone([523.25, 659.25, 783.99, 1046.5], 0.35, 0.11);
+    document.getElementById('puzzleSteps').textContent = `🎉 通关！共 ${puzSteps} 步`;
+    puzzlePeek.classList.add('show');
+    setTimeout(() => puzzlePeek.classList.remove('show'), 2200);
+  }
+}
+function ensurePuzzleReady() { if (!puzInit) { puzInit = true; shufflePuzzle(); } }
+document.getElementById('shuffleBtn').addEventListener('click', shufflePuzzle);
+document.getElementById('nextPuzzleImgBtn').addEventListener('click', () => {
+  puzImgIdx = (puzImgIdx + 1) % UNIVERSES.length; shufflePuzzle();
+});
+const peekBtn = document.getElementById('peekBtn');
+peekBtn.addEventListener('click', () => {
+  puzzlePeek.classList.toggle('show');
+  if (puzzlePeek.classList.contains('show')) setTimeout(() => puzzlePeek.classList.remove('show'), 1800);
+});
+
+// ================= 7. POLAROID =================
+let polIdx = 2, devProgress = 100, lastShakeX = 0;
 const polaroidImg = document.getElementById('polaroidImg');
 const polaroidFrame = document.getElementById('polaroidFrame');
 const devFill = document.getElementById('devFill');
@@ -794,68 +1457,58 @@ function updatePolaroidVisual() {
   const p = Math.min(100, Math.max(0, devProgress)) / 100;
   polaroidImg.style.filter = `brightness(${0.08 + p * 0.92}) blur(${(1 - p) * 16}px) sepia(${(1 - p) * 0.75})`;
   devFill.style.width = `${p * 100}%`;
-  polStatus.textContent = p >= 0.99 ? '✨ 显影完成！点击下方快门再拍一张' : `正在显影 ${Math.round(p * 100)}%（手指搓动相纸加速！）`;
+  polStatus.textContent = p >= 0.99 ? '✨ 显影完成！点快门换下一张' : `正在显影 ${Math.round(p * 100)}%（手指搓动相纸加速！）`;
 }
+function initPolaroid() { polaroidImg.src = UNIVERSES[polIdx].src; updatePolaroidVisual(); }
 function takePolaroid() {
   polIdx = (polIdx + 1) % UNIVERSES.length;
   const u = UNIVERSES[polIdx];
   polaroidImg.src = u.src;
   document.getElementById('polaroidCaption').textContent = u.title;
-  devProgress = 4;
-  updatePolaroidVisual();
+  devProgress = 4; updatePolaroidVisual();
   playTone([880, 440], 0.09);
 }
-setInterval(() => {
-  if (devProgress < 100) { devProgress = Math.min(100, devProgress + 1.3); updatePolaroidVisual(); }
-}, 140);
-let lastShakeX = 0;
+setInterval(() => { if (polaroidInit && devProgress < 100) { devProgress = Math.min(100, devProgress + 1.3); updatePolaroidVisual(); } }, 140);
 function rubPolaroid(x) {
   if (devProgress < 100) {
-    const dx = Math.abs(x - lastShakeX);
-    lastShakeX = x;
+    const dx = Math.abs(x - lastShakeX); lastShakeX = x;
     if (dx > 5) {
-      devProgress = Math.min(100, devProgress + 4.4);
+      devProgress = Math.min(100, devProgress + 4.6);
       polaroidFrame.style.transform = `rotate(${(Math.random() - 0.5) * 5}deg)`;
       updatePolaroidVisual();
     }
   }
 }
 polaroidFrame.addEventListener('mousemove', e => rubPolaroid(e.clientX));
-polaroidFrame.addEventListener('touchmove', e => {
-  if (devProgress < 100 && e.touches[0]) { e.preventDefault(); rubPolaroid(e.touches[0].clientX); }
-}, { passive: false });
+polaroidFrame.addEventListener('touchmove', e => { if (devProgress < 100 && e.touches[0]) { e.preventDefault(); rubPolaroid(e.touches[0].clientX); } }, { passive: false });
 polaroidFrame.addEventListener('mouseleave', () => { polaroidFrame.style.transform = 'rotate(0deg)'; });
 polaroidFrame.addEventListener('touchend', () => { polaroidFrame.style.transform = 'rotate(0deg)'; });
 document.getElementById('shutterBtn').addEventListener('click', takePolaroid);
-updatePolaroidVisual();
 
-// Mode 5: Stickers + Poster lightbox
+// ================= 8. LAZY STICKERS + POSTER MODAL =================
 const saveModal = document.getElementById('saveModal');
-const modalImg = document.getElementById('modalImg');
-const modalTitle = document.getElementById('modalTitle');
-const modalDl = document.getElementById('modalDl');
 function openSaveModal(src, title, dlName) {
-  modalImg.src = src;
-  modalTitle.textContent = title;
-  modalDl.href = src;
-  modalDl.download = dlName;
+  document.getElementById('modalImg').src = src;
+  document.getElementById('modalTitle').textContent = title;
+  const dl = document.getElementById('modalDl'); dl.href = src; dl.download = dlName;
   saveModal.classList.add('open');
 }
 document.getElementById('modalClose').addEventListener('click', () => saveModal.classList.remove('open'));
 saveModal.addEventListener('click', e => { if (e.target === saveModal) saveModal.classList.remove('open'); });
 
-const stickerGrid = document.getElementById('stickerGrid');
-STICKERS.forEach((s, idx) => {
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'sticker-tile';
-  btn.innerHTML = `<img src="${s.file}" alt="${s.label}" /><span>${s.label}</span>`;
-  btn.addEventListener('click', () => openSaveModal(s.file, s.label, `sticker_0${idx + 1}.png`));
-  stickerGrid.appendChild(btn);
-});
-document.getElementById('posterCard').addEventListener('click', () => {
-  openSaveModal('./assets/06_polaroid_collage.jpg', '平行宇宙四联纪念海报', 'parallel_universe_poster.jpg');
-});
+function buildStickersLazy() {
+  const grid = document.getElementById('stickerGrid');
+  STICKERS.forEach((s, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'sticker-tile';
+    btn.innerHTML = `<img src="${s.file}" loading="lazy" alt="${s.label}" /><span>${s.label}</span>`;
+    btn.addEventListener('click', () => openSaveModal(s.file, s.label, `sticker_0${idx + 1}.png`));
+    grid.appendChild(btn);
+  });
+  const poster = document.getElementById('posterCard');
+  poster.src = './assets/06_polaroid_collage.jpg';
+  poster.addEventListener('click', () => openSaveModal('./assets/06_polaroid_collage.jpg', '平行宇宙四联纪念海报', 'parallel_universe_poster.jpg'));
+}
 </script>
 </body>
 </html>
