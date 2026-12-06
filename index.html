@@ -12,20 +12,24 @@
 <meta property="og:image" content="https://a1904557576-bit.github.io/starlight-card-9x4m/assets/share_cover.jpg" />
 <style>
   :root {
-    --bg-1: #110d17;
-    --accent: #f8c6b8;
-    --gold: #f4d498;
-    --pink: #ffa7c4;
-    --cyan: #8ce4ff;
-    --glass: rgba(255, 255, 255, 0.08);
-    --border: rgba(255, 255, 255, 0.16);
-    --text: #fcf8f5;
-    --muted: rgba(252, 248, 245, 0.70);
+    --bg-1: #fff2f6;
+    --accent: #f06d9a;
+    --gold: #d65784;
+    --pink: #ff85b3;
+    --cyan: #ffb5cf;
+    --glass: rgba(255, 255, 255, 0.74);
+    --border: rgba(242, 162, 192, 0.45);
+    --text: #472335;
+    --muted: #8a5b71;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
-    background: radial-gradient(circle at 18% 10%, #2f1d3d 0%, var(--bg-1) 54%, #09070d 100%);
+    background:
+      radial-gradient(circle at 14% 8%, #ffd8e8 0%, transparent 46%),
+      radial-gradient(circle at 86% 14%, #ffe5dc 0%, transparent 44%),
+      radial-gradient(circle at 50% 92%, #f8d8f0 0%, transparent 54%),
+      linear-gradient(165deg, #fff7fa 0%, #ffedf3 48%, #fce6f1 100%);
     color: var(--text);
     min-height: 100vh;
     overflow-x: hidden;
@@ -36,50 +40,67 @@
   }
   .wx-thumb { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   .ambient-orb {
-    position: fixed; border-radius: 50%; filter: blur(88px); opacity: 0.24;
+    position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.48;
     pointer-events: none; z-index: 0;
   }
-  .orb-1 { width: 320px; height: 320px; background: #ff9b8a; top: -70px; left: -60px; }
-  .orb-2 { width: 360px; height: 360px; background: #89b7ff; bottom: -100px; right: -70px; }
+  .orb-1 { width: 320px; height: 320px; background: #ffb3cf; top: -70px; left: -60px; }
+  .orb-2 { width: 360px; height: 360px; background: #ffd2c4; bottom: -100px; right: -70px; }
+
+  /* Floating subtle sakura petals background */
+  .petal-bg {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .petal-bg i {
+    position: absolute; top: -24px; width: 11px; height: 7px;
+    background: linear-gradient(135deg, #ffc3da, #ff9ec2);
+    border-radius: 65% 35% 70% 30% / 60% 40% 60% 40%;
+    opacity: 0.45;
+    will-change: transform;
+    animation: petalFall linear infinite;
+  }
+  @keyframes petalFall {
+    0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
+    12% { opacity: 0.5; }
+    88% { opacity: 0.45; }
+    100% { transform: translateY(105vh) translateX(48px) rotate(320deg); opacity: 0; }
+  }
 
   header {
     position: relative; z-index: 2; text-align: center; margin-bottom: 16px; width: 100%; max-width: 720px;
   }
-  .top-bar {
-    display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 6px;
-  }
-  .eyebrow { font-size: 10px; letter-spacing: 3.6px; text-transform: uppercase; color: var(--gold); }
+  .top-bar { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 6px; }
+  .eyebrow { font-size: 10px; letter-spacing: 3.6px; text-transform: uppercase; color: #c85c86; font-weight: 600; }
   .letter-chip {
-    border: 1px solid rgba(255, 200, 185, 0.45);
-    background: linear-gradient(135deg, rgba(255, 192, 182, 0.22), rgba(244, 212, 152, 0.16));
-    color: #ffe8d6;
+    border: 1px solid rgba(242, 134, 174, 0.55);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 228, 239, 0.92));
+    color: #c74779;
     font-size: 11.5px;
-    padding: 4px 11px;
+    font-weight: 600;
+    padding: 4px 12px;
     border-radius: 999px;
     cursor: pointer;
+    box-shadow: 0 6px 16px rgba(232, 118, 162, 0.18);
     animation: gentlePulse 2.6s ease-in-out infinite;
   }
   @keyframes gentlePulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
   h1 {
     font-size: clamp(22px, 5.8vw, 34px);
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 1.5px;
-    background: linear-gradient(120deg, #fff 15%, #ffd9cb 55%, #f5d89e 90%);
+    background: linear-gradient(120deg, #b8376b 8%, #e45e92 52%, #eb8a8e 94%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
   .subtitle { margin-top: 5px; font-size: 12.5px; color: var(--muted); }
 
-  /* 8-tab compact 2x4 grid on mobile, sleek pill bar on desktop */
+  /* 8-tab frosted milky-pink pill bar */
   .tabs-wrap { position: relative; z-index: 2; width: 100%; max-width: 740px; margin-bottom: 18px; }
   .tabs {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-    padding: 6px;
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 6px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(244, 168, 198, 0.45);
+    box-shadow: 0 12px 32px rgba(218, 112, 154, 0.14);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
   }
@@ -87,29 +108,18 @@
     .tabs { display: flex; flex-wrap: wrap; justify-content: center; border-radius: 999px; }
   }
   .tab-btn {
-    border: none;
-    background: transparent;
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 500;
-    padding: 8px 6px;
-    border-radius: 14px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    white-space: nowrap;
-    text-align: center;
+    border: none; background: transparent; color: #7e4f65; font-size: 12px; font-weight: 600;
+    padding: 8px 6px; border-radius: 15px; cursor: pointer; transition: all 0.2s ease;
+    white-space: nowrap; text-align: center;
   }
   @media (min-width: 700px) { .tab-btn { padding: 8px 14px; border-radius: 999px; font-size: 13px; } }
   .tab-btn.active {
-    background: linear-gradient(135deg, rgba(255, 206, 192, 0.30), rgba(244, 212, 152, 0.24));
+    background: linear-gradient(135deg, #ff7da9, #ffa4bf);
     color: #fff;
-    box-shadow: inset 0 0 0 1px rgba(255, 230, 210, 0.45), 0 6px 16px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 6px 18px rgba(242, 108, 156, 0.34);
   }
 
-  .panel {
-    position: relative; z-index: 2; display: none; width: 100%; max-width: 820px;
-    animation: fadeIn 0.28s ease;
-  }
+  .panel { position: relative; z-index: 2; display: none; width: 100%; max-width: 820px; animation: fadeIn 0.28s ease; }
   .panel.active { display: flex; flex-direction: column; align-items: center; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -117,147 +127,152 @@
   .action-btn {
     border: none; margin-top: 12px; padding: 10px 22px; border-radius: 999px;
     font-size: 13.5px; font-weight: 600; cursor: pointer;
-    background: linear-gradient(135deg, #ffd4c4, #f5c98a); color: #24171f;
-    box-shadow: 0 8px 24px rgba(245, 201, 138, 0.28); transition: transform 0.18s ease;
+    background: linear-gradient(135deg, #ff78a6, #ffa2b8); color: #fff;
+    box-shadow: 0 10px 24px rgba(242, 104, 154, 0.32); transition: transform 0.18s ease;
   }
   .action-btn:active { transform: scale(0.96); }
   .ghost-btn {
-    border: 1px solid var(--border); background: var(--glass); color: var(--text);
-    padding: 8px 15px; border-radius: 999px; font-size: 12.5px; cursor: pointer;
-    transition: all 0.2s ease;
+    border: 1px solid rgba(238, 152, 186, 0.55); background: rgba(255, 255, 255, 0.82); color: #723e56;
+    padding: 8px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 500; cursor: pointer;
+    transition: all 0.2s ease; box-shadow: 0 4px 12px rgba(220, 120, 160, 0.10);
   }
-  .ghost-btn.active, .ghost-btn:hover { border-color: var(--gold); background: rgba(244, 212, 152, 0.16); color: #fff; }
+  .ghost-btn.active, .ghost-btn:hover {
+    border-color: #f06d9a; background: linear-gradient(135deg, #ffe2ee, #ffecf2); color: #b9366b; font-weight: 600;
+  }
   .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
   .hint { margin-top: 10px; font-size: 12px; color: var(--muted); text-align: center; line-height: 1.5; max-width: 380px; }
 
   /* Universe pill selector */
-  .card-selector {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 6px; max-width: 560px;
-  }
+  .card-selector { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 6px; max-width: 560px; }
   .thumb-btn {
-    display: flex; align-items: center; gap: 6px; padding: 4px 11px 4px 4px;
-    border-radius: 999px; border: 1px solid var(--border); background: var(--glass);
-    color: var(--text); font-size: 12px; cursor: pointer; transition: all 0.2s ease;
+    display: flex; align-items: center; gap: 6px; padding: 4px 12px 4px 4px;
+    border-radius: 999px; border: 1px solid rgba(240, 162, 192, 0.45);
+    background: rgba(255, 255, 255, 0.84); color: #5b2e43; font-size: 12px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s ease; box-shadow: 0 4px 12px rgba(220, 120, 160, 0.10);
   }
-  .thumb-btn img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; background: #261f30; }
+  .thumb-btn img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; background: #ffe4ee; }
   .thumb-btn.active, .thumb-btn:hover {
-    border-color: var(--gold); background: rgba(255, 224, 198, 0.18); transform: translateY(-1px);
+    border-color: #f272a0; background: linear-gradient(135deg, #ff7ca9, #ffa4bf); color: #fff;
+    box-shadow: 0 6px 16px rgba(242, 114, 160, 0.28); transform: translateY(-1px);
   }
 
   /* 1. 3D Holographic Card */
   .holo-stage { perspective: 1100px; padding: 4px 0 14px; }
   .holo-card {
     position: relative; width: min(328px, 82vw); aspect-ratio: 3 / 4.18;
-    border-radius: 26px; transform-style: preserve-3d; transition: transform 0.14s ease-out;
-    cursor: grab; box-shadow: 0 26px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.22);
-    background: linear-gradient(135deg, #241930, #16111e); overflow: hidden; user-select: none; touch-action: none;
+    border-radius: 28px; transform-style: preserve-3d; transition: transform 0.14s ease-out;
+    cursor: grab;
+    box-shadow: 0 24px 55px rgba(210, 96, 144, 0.28), 0 0 0 4px rgba(255, 255, 255, 0.88), 0 0 0 5.5px rgba(247, 164, 196, 0.55);
+    background: linear-gradient(135deg, #ffe2ee, #ffd1e2); overflow: hidden; user-select: none; touch-action: none;
   }
   .holo-card img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; transition: opacity 0.25s ease; }
   .holo-foil {
     position: absolute; inset: 0;
-    background: linear-gradient(115deg, transparent 16%, rgba(255,174,214,0.34) 34%, rgba(143,232,255,0.38) 48%, rgba(255,241,166,0.36) 62%, transparent 78%);
+    background: linear-gradient(115deg, transparent 16%, rgba(255,174,214,0.40) 34%, rgba(255,235,205,0.38) 48%, rgba(206,232,255,0.34) 62%, transparent 78%);
     background-size: 240% 240%; background-position: var(--mx, 50%) var(--my, 50%);
-    mix-blend-mode: color-dodge; opacity: var(--glare, 0.38); pointer-events: none;
+    mix-blend-mode: color-dodge; opacity: var(--glare, 0.36); pointer-events: none;
   }
   .holo-sparkle {
     position: absolute; inset: 0;
     background-image:
-      radial-gradient(circle at 22% 26%, rgba(255,255,255,0.68) 0 1.6px, transparent 2.2px),
-      radial-gradient(circle at 78% 18%, rgba(255,244,200,0.72) 0 1.6px, transparent 2.2px),
-      radial-gradient(circle at 68% 72%, rgba(255,255,255,0.58) 0 1.4px, transparent 2.2px),
-      radial-gradient(circle at 30% 80%, rgba(190,235,255,0.68) 0 1.6px, transparent 2.2px);
-    mix-blend-mode: screen; opacity: calc(var(--glare, 0.38) * 0.9); pointer-events: none;
+      radial-gradient(circle at 22% 26%, rgba(255,255,255,0.75) 0 1.8px, transparent 2.4px),
+      radial-gradient(circle at 78% 18%, rgba(255,236,245,0.8) 0 1.8px, transparent 2.4px),
+      radial-gradient(circle at 68% 72%, rgba(255,255,255,0.65) 0 1.5px, transparent 2.2px),
+      radial-gradient(circle at 30% 80%, rgba(255,220,235,0.72) 0 1.8px, transparent 2.4px);
+    mix-blend-mode: screen; opacity: calc(var(--glare, 0.36) * 0.9); pointer-events: none;
   }
   .holo-overlay {
     position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between;
-    padding: 15px; background: linear-gradient(180deg, rgba(0,0,0,0.34) 0%, transparent 24%, transparent 62%, rgba(10,8,14,0.90) 100%);
-    pointer-events: none;
+    padding: 15px; background: linear-gradient(180deg, rgba(84,26,52,0.28) 0%, transparent 24%, transparent 62%, rgba(72,22,46,0.82) 100%);
+    pointer-events: none; color: #fff;
   }
   .card-top { display: flex; justify-content: space-between; align-items: center; }
   .rarity-badge {
-    padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: 1px;
-    background: linear-gradient(135deg, #ffe2a8, #f7a6c4); color: #211521;
+    padding: 4px 11px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: 1px;
+    background: linear-gradient(135deg, #fff3f8, #ffc2db); color: #8c2452;
+    box-shadow: 0 4px 12px rgba(180, 56, 108, 0.28);
   }
   .card-no {
-    font-size: 10.5px; letter-spacing: 2px; color: rgba(255,255,255,0.88);
-    background: rgba(0,0,0,0.38); padding: 4px 10px; border-radius: 999px;
+    font-size: 10.5px; letter-spacing: 2px; color: #fff;
+    background: rgba(110, 38, 70, 0.42); padding: 4px 10px; border-radius: 999px; backdrop-filter: blur(8px);
   }
-  .card-bottom h2 { font-size: 20px; font-weight: 600; letter-spacing: 1px; }
-  .card-bottom .en { font-size: 10px; letter-spacing: 2.6px; color: var(--gold); margin-top: 2px; }
-  .card-bottom .quote { font-size: 12px; color: rgba(255,255,255,0.84); margin-top: 6px; line-height: 1.45; }
+  .card-bottom h2 { font-size: 20px; font-weight: 600; letter-spacing: 1px; color: #fff; }
+  .card-bottom .en { font-size: 10px; letter-spacing: 2.6px; color: #ffd4e5; margin-top: 2px; }
+  .card-bottom .quote { font-size: 12px; color: rgba(255,244,248,0.92); margin-top: 6px; line-height: 1.45; }
   .gyro-btn {
     margin-top: 10px; padding: 7px 14px; border-radius: 999px;
-    border: 1px solid rgba(244, 212, 152, 0.45); background: rgba(244, 212, 152, 0.12);
-    color: var(--gold); font-size: 12px; cursor: pointer; display: none;
+    border: 1px solid rgba(242, 134, 174, 0.55); background: rgba(255, 255, 255, 0.85);
+    color: #c74779; font-size: 12px; font-weight: 600; cursor: pointer; display: none;
   }
   .gyro-btn.visible { display: inline-block; }
 
   /* 2. Instant-Play 60fps Canvas MV Player */
   .mv-stage {
     position: relative; width: min(338px, 84vw); aspect-ratio: 9 / 15.2;
-    border-radius: 26px; overflow: hidden;
-    background: #140f1b; border: 1px solid rgba(255,255,255,0.22);
-    box-shadow: 0 26px 64px rgba(0,0,0,0.62);
+    border-radius: 28px; overflow: hidden;
+    background: #361829;
+    border: 4px solid rgba(255,255,255,0.9);
+    box-shadow: 0 24px 58px rgba(210, 96, 144, 0.28);
   }
   #mvCanvas { width: 100%; height: 100%; display: block; }
   .mv-center-play {
     position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    background: rgba(12, 9, 17, 0.42); cursor: pointer; transition: opacity 0.25s ease;
+    background: rgba(68, 22, 46, 0.34); cursor: pointer; transition: opacity 0.25s ease;
   }
   .mv-center-play.hidden { opacity: 0; pointer-events: none; }
   .play-orb {
     width: 72px; height: 72px; border-radius: 50%;
-    background: linear-gradient(135deg, rgba(255,220,205,0.95), rgba(245,200,136,0.95));
-    color: #21141c; font-size: 28px; display: flex; align-items: center; justify-content: center;
-    padding-left: 5px; box-shadow: 0 0 0 12px rgba(255,220,205,0.18), 0 16px 36px rgba(0,0,0,0.45);
+    background: linear-gradient(135deg, #fff5f8, #ff99be);
+    color: #9e2759; font-size: 28px; display: flex; align-items: center; justify-content: center;
+    padding-left: 5px; box-shadow: 0 0 0 12px rgba(255,214,230,0.32), 0 14px 32px rgba(130,36,78,0.35);
   }
-  .mv-play-tip { margin-top: 14px; font-size: 13px; color: #fff; font-weight: 500; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+  .mv-play-tip { margin-top: 14px; font-size: 13px; color: #fff; font-weight: 600; text-shadow: 0 2px 10px rgba(72,18,44,0.65); }
   .mv-controls {
     width: min(338px, 84vw); margin-top: 12px;
-    background: rgba(255,255,255,0.06); border: 1px solid var(--border);
-    border-radius: 18px; padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(242, 162, 192, 0.48);
+    border-radius: 20px; padding: 12px 14px; box-shadow: 0 12px 28px rgba(216, 114, 156, 0.14);
   }
   .mv-progress-row { display: flex; align-items: center; gap: 10px; }
   .mv-progress-row span { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 34px; }
   .mv-slider {
-    flex: 1; -webkit-appearance: none; appearance: none; height: 5px; border-radius: 999px;
-    background: rgba(255,255,255,0.18); outline: none;
+    flex: 1; -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px;
+    background: rgba(240, 146, 182, 0.28); outline: none;
   }
   .mv-slider::-webkit-slider-thumb {
-    -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%;
-    background: var(--gold); cursor: pointer;
+    -webkit-appearance: none; width: 15px; height: 15px; border-radius: 50%;
+    background: #f06898; cursor: pointer; box-shadow: 0 2px 8px rgba(240, 104, 152, 0.4);
   }
 
   /* 3. Magic Stardust Particle Canvas */
   .particle-shell {
     position: relative; width: min(338px, 84vw); aspect-ratio: 3 / 4;
-    border-radius: 26px; overflow: hidden;
-    background: radial-gradient(circle at 50% 45%, #1d1429 0%, #0a0710 100%);
-    border: 1px solid rgba(255,255,255,0.2);
-    box-shadow: 0 24px 60px rgba(0,0,0,0.58);
+    border-radius: 28px; overflow: hidden;
+    background: radial-gradient(circle at 50% 45%, #3a192e 0%, #1d0c18 100%);
+    border: 4px solid rgba(255,255,255,0.92);
+    box-shadow: 0 22px 54px rgba(210, 96, 144, 0.26);
     touch-action: none;
   }
   #particleCanvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
   .particle-badge {
     position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
-    background: rgba(12, 9, 18, 0.65); border: 1px solid rgba(255,255,255,0.18);
-    padding: 4px 12px; border-radius: 999px; font-size: 11px; color: var(--gold);
+    background: rgba(255, 245, 249, 0.90); border: 1px solid rgba(242, 162, 192, 0.55);
+    padding: 4px 12px; border-radius: 999px; font-size: 11px; color: #b93b6f; font-weight: 600;
     pointer-events: none; white-space: nowrap;
   }
 
   /* 4. Blind Box Gacha */
   .collection-pill {
-    margin-bottom: 14px; padding: 5px 14px; border-radius: 999px;
-    background: rgba(255,255,255,0.08); border: 1px solid var(--border);
-    font-size: 12px; color: var(--gold);
+    margin-bottom: 14px; padding: 6px 16px; border-radius: 999px;
+    background: rgba(255,255,255,0.85); border: 1px solid rgba(242,162,192,0.5);
+    font-size: 12px; color: #c44478; font-weight: 600; box-shadow: 0 6px 16px rgba(220,120,160,0.12);
   }
   .mystery-box {
-    width: 210px; height: 210px; border-radius: 30px;
-    background: linear-gradient(145deg, #ffd8cf, #f8b4c4 52%, #e6b8ff);
+    width: 210px; height: 210px; border-radius: 32px;
+    background: linear-gradient(145deg, #ffd4e5, #ff9ec2 52%, #ffc6da);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     cursor: pointer; position: relative;
-    box-shadow: 0 24px 52px rgba(246,166,194,0.28), inset 0 2px 16px rgba(255,255,255,0.75);
-    user-select: none;
+    box-shadow: 0 22px 48px rgba(242,118,168,0.34), inset 0 2px 18px rgba(255,255,255,0.85);
+    user-select: none; border: 3px solid rgba(255,255,255,0.85);
   }
   .mystery-box.shaking { animation: boxShake 0.62s ease-in-out; }
   @keyframes boxShake {
@@ -268,191 +283,178 @@
     60% { transform: rotate(11deg) scale(1.1); }
     75% { transform: rotate(-6deg) scale(1.04); }
   }
-  .box-ribbon-h, .box-ribbon-v { position: absolute; background: rgba(255,255,255,0.46); }
+  .box-ribbon-h, .box-ribbon-v { position: absolute; background: rgba(255,255,255,0.62); }
   .box-ribbon-h { width: 100%; height: 20px; top: 50%; transform: translateY(-50%); }
   .box-ribbon-v { height: 100%; width: 20px; left: 50%; transform: translateX(-50%); }
-  .box-q { position: relative; z-index: 2; font-size: 58px; font-weight: 700; color: #fff; text-shadow: 0 6px 18px rgba(130,50,88,0.35); }
+  .box-q { position: relative; z-index: 2; font-size: 58px; font-weight: 700; color: #fff; text-shadow: 0 6px 18px rgba(180,58,108,0.32); }
   .box-label {
     position: relative; z-index: 2; margin-top: 6px; font-size: 12px; letter-spacing: 1.5px;
-    color: #542840; font-weight: 600; background: rgba(255,255,255,0.84); padding: 4px 12px; border-radius: 999px;
+    color: #9e2d5d; font-weight: 700; background: rgba(255,255,255,0.92); padding: 4px 12px; border-radius: 999px;
   }
   .gacha-result {
     display: none; flex-direction: column; align-items: center; text-align: center;
-    background: rgba(255,255,255,0.06); border: 1px solid var(--border);
-    border-radius: 24px; padding: 16px; width: min(336px, 86vw);
+    background: rgba(255,255,255,0.86); border: 1px solid rgba(242,162,192,0.5);
+    border-radius: 26px; padding: 18px; width: min(336px, 86vw);
+    box-shadow: 0 20px 48px rgba(214,110,152,0.18);
     animation: popIn 0.4s cubic-bezier(0.22, 1.4, 0.36, 1);
   }
   .gacha-result.show { display: flex; }
   @keyframes popIn { from { opacity: 0; transform: scale(0.78); } to { opacity: 1; transform: scale(1); } }
-  .gacha-result img { width: 100%; max-width: 245px; aspect-ratio: 3/4; object-fit: cover; border-radius: 16px; }
-  .gacha-result h3 { margin-top: 12px; font-size: 18px; }
+  .gacha-result img { width: 100%; max-width: 245px; aspect-ratio: 3/4; object-fit: cover; border-radius: 18px; box-shadow: 0 12px 28px rgba(190,82,126,0.2); }
+  .gacha-result h3 { margin-top: 12px; font-size: 18px; color: #472335; }
   .gacha-result p { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
 
   /* 5. Soul Universe Quiz */
   .quiz-card {
-    width: min(360px, 88vw); background: rgba(255,255,255,0.06);
-    border: 1px solid var(--border); border-radius: 24px; padding: 20px; text-align: center;
+    width: min(360px, 88vw); background: rgba(255,255,255,0.82);
+    border: 1px solid rgba(242,162,192,0.5); border-radius: 26px; padding: 22px; text-align: center;
+    box-shadow: 0 18px 46px rgba(214,110,152,0.16);
   }
-  .quiz-step { font-size: 11px; letter-spacing: 2.5px; color: var(--gold); margin-bottom: 8px; }
-  .quiz-q { font-size: 17px; font-weight: 600; line-height: 1.45; margin-bottom: 16px; }
+  .quiz-step { font-size: 11px; letter-spacing: 2.5px; color: #d65784; font-weight: 700; margin-bottom: 8px; }
+  .quiz-q { font-size: 17px; font-weight: 600; line-height: 1.45; margin-bottom: 16px; color: #472335; }
   .quiz-opts { display: flex; flex-direction: column; gap: 10px; }
   .quiz-opt {
-    border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: var(--text);
-    padding: 12px 14px; border-radius: 15px; font-size: 13.5px; text-align: left;
+    border: 1px solid rgba(242,162,192,0.48); background: rgba(255,248,251,0.95); color: #542a3f;
+    padding: 12px 14px; border-radius: 16px; font-size: 13.5px; font-weight: 500; text-align: left;
     cursor: pointer; transition: all 0.2s ease;
   }
-  .quiz-opt:hover, .quiz-opt:active { border-color: var(--gold); background: rgba(244, 212, 152, 0.16); transform: translateX(3px); }
-  .quiz-res img { width: 220px; aspect-ratio: 3/4; object-fit: cover; border-radius: 18px; box-shadow: 0 14px 34px rgba(0,0,0,0.45); }
+  .quiz-opt:hover, .quiz-opt:active { border-color: #f06d9a; background: #ffe4ef; color: #b12e64; transform: translateX(3px); }
+  .quiz-res img { width: 220px; aspect-ratio: 3/4; object-fit: cover; border-radius: 18px; box-shadow: 0 14px 32px rgba(200,90,136,0.25); }
   .match-score {
     display: inline-block; margin-top: 10px; padding: 4px 12px; border-radius: 999px;
-    background: linear-gradient(135deg, #ffe2a8, #f7a6c4); color: #241520; font-size: 12px; font-weight: 700;
+    background: linear-gradient(135deg, #ff7ca9, #ffa4bc); color: #fff; font-size: 12px; font-weight: 700;
   }
   .quiz-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
-  .quiz-tags span { font-size: 11.5px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.1); color: #ffe7dc; }
+  .quiz-tags span { font-size: 11.5px; padding: 4px 10px; border-radius: 999px; background: #ffe6f0; color: #b83a6d; font-weight: 500; }
 
   /* 6. 3x3 Sliding Puzzle */
-  .puzzle-hud {
-    display: flex; gap: 14px; margin-bottom: 10px; font-size: 12.5px; color: var(--gold);
-  }
+  .puzzle-hud { display: flex; gap: 14px; margin-bottom: 10px; font-size: 13px; color: #c44478; font-weight: 600; }
   .puzzle-board {
     position: relative; width: min(318px, 82vw); aspect-ratio: 3 / 4;
-    border-radius: 18px; overflow: hidden; background: #14101c;
-    border: 2px solid rgba(255,255,255,0.2); box-shadow: 0 20px 50px rgba(0,0,0,0.52);
-    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 3px; padding: 3px;
+    border-radius: 22px; overflow: hidden; background: rgba(255,255,255,0.88);
+    border: 3px solid #fff; box-shadow: 0 20px 48px rgba(214,104,150,0.22);
+    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 4px; padding: 4px;
   }
-  .puzzle-tile {
-    border-radius: 8px; background-size: 300% 300%; cursor: pointer;
-    transition: transform 0.14s ease, opacity 0.15s ease;
-    position: relative;
-  }
+  .puzzle-tile { border-radius: 10px; background-size: 300% 300%; cursor: pointer; transition: transform 0.14s ease; position: relative; }
   .puzzle-tile:active { transform: scale(0.95); }
-  .puzzle-tile.empty { background: rgba(255,255,255,0.03) !important; cursor: default; }
-  .puzzle-peek {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-    opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
-  }
+  .puzzle-tile.empty { background: rgba(255,222,236,0.55) !important; cursor: default; }
+  .puzzle-peek { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
   .puzzle-peek.show { opacity: 0.94; }
 
   /* 7. Polaroid World-Travel Studio */
   .polaroid-stage {
-    position: relative;
-    width: min(358px, 90vw);
-    padding: 20px 16px 18px;
-    border-radius: 26px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background: var(--pol-bg, linear-gradient(155deg, #2d1b2e, #181322));
-    border: 1px solid rgba(255,255,255,0.18);
-    box-shadow: 0 24px 60px rgba(0,0,0,0.52);
-    transition: background 0.55s ease;
-    overflow: hidden;
+    position: relative; width: min(358px, 90vw); padding: 20px 16px 18px; border-radius: 28px;
+    display: flex; flex-direction: column; align-items: center;
+    background: var(--pol-bg, linear-gradient(155deg, #ffd6e6, #ffe9f1));
+    border: 3px solid rgba(255,255,255,0.9);
+    box-shadow: 0 22px 52px rgba(214, 106, 150, 0.22);
+    transition: background 0.55s ease; overflow: hidden;
   }
   .pol-ambient-tag {
-    font-size: 10.5px; letter-spacing: 2.5px; color: rgba(255,255,255,0.82);
-    background: rgba(0,0,0,0.28); padding: 4px 12px; border-radius: 999px;
+    font-size: 10.5px; letter-spacing: 2.2px; color: #fff; font-weight: 600;
+    background: rgba(112, 36, 70, 0.38); padding: 4px 12px; border-radius: 999px;
     margin-bottom: 12px; backdrop-filter: blur(8px);
   }
   .polaroid-frame {
-    width: min(296px, 76vw); background: #fcfaf7; padding: 13px 13px 38px; border-radius: 9px;
-    box-shadow: 0 22px 48px rgba(0,0,0,0.48); color: #2c2422; text-align: center;
+    width: min(296px, 76vw); background: #fffdfb; padding: 13px 13px 38px; border-radius: 10px;
+    box-shadow: 0 20px 44px rgba(128, 44, 80, 0.24); color: #3c222e; text-align: center;
     cursor: pointer; transition: transform 0.14s ease; touch-action: none; position: relative; z-index: 2;
   }
-  .polaroid-photo-box { width: 100%; aspect-ratio: 3/3.72; background: #17151a; overflow: hidden; border-radius: 4px; position: relative; }
+  .polaroid-photo-box { width: 100%; aspect-ratio: 3/3.72; background: #2d1825; overflow: hidden; border-radius: 4px; position: relative; }
   .polaroid-photo-box img { width: 100%; height: 100%; object-fit: cover; transition: filter 0.22s ease; display: block; }
-  .polaroid-caption { margin-top: 11px; font-size: 15.5px; font-weight: 600; letter-spacing: 1.8px; color: #2a201e; }
-  .polaroid-stamp { margin-top: 2px; font-size: 10px; letter-spacing: 2.4px; color: #99857d; font-family: Georgia, serif; font-style: italic; }
-  .polaroid-sub { margin-top: 6px; font-size: 10.5px; color: #7c6f6a; }
-  .dev-bar { width: min(296px, 76vw); height: 6px; background: rgba(255,255,255,0.16); border-radius: 999px; overflow: hidden; margin-top: 12px; }
-  .dev-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ffbfa8, #f7d996); transition: width 0.14s linear; }
-  .scene-picker {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px;
-    width: min(358px, 90vw); margin-top: 12px;
-  }
+  .polaroid-caption { margin-top: 11px; font-size: 15.5px; font-weight: 600; letter-spacing: 1.8px; color: #462335; }
+  .polaroid-stamp { margin-top: 2px; font-size: 10px; letter-spacing: 2.4px; color: #b57b93; font-family: Georgia, serif; font-style: italic; }
+  .polaroid-sub { margin-top: 6px; font-size: 10.5px; color: #9c6e82; }
+  .dev-bar { width: min(296px, 76vw); height: 6px; background: rgba(255,255,255,0.45); border-radius: 999px; overflow: hidden; margin-top: 12px; }
+  .dev-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff7aa8, #ffc2a8); transition: width 0.14s linear; }
+  .scene-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; width: min(358px, 90vw); margin-top: 12px; }
   .scene-chip {
-    border: 1px solid var(--border); background: var(--glass); color: var(--text);
-    padding: 8px 6px; border-radius: 14px; font-size: 12px; font-weight: 500;
+    border: 1px solid rgba(242, 162, 192, 0.5); background: rgba(255,255,255,0.85); color: #67364d;
+    padding: 8px 6px; border-radius: 15px; font-size: 12px; font-weight: 600;
     cursor: pointer; transition: all 0.2s ease; text-align: center; white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(220,120,160,0.08);
   }
   .scene-chip.active {
-    border-color: var(--gold);
-    background: linear-gradient(135deg, rgba(255, 208, 194, 0.28), rgba(244, 212, 152, 0.22));
-    color: #fff; box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    border-color: #ff7ba9; background: linear-gradient(135deg, #ff7ea9, #ffa8c1); color: #fff;
+    box-shadow: 0 6px 16px rgba(242,110,158,0.3);
   }
-  .audio-eq {
-    display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; margin-right: 4px; vertical-align: middle;
-  }
-  .audio-eq i {
-    display: block; width: 2.5px; height: 4px; background: currentColor; border-radius: 2px;
-  }
+  .audio-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; margin-right: 4px; vertical-align: middle; }
+  .audio-eq i { display: block; width: 2.5px; height: 4px; background: currentColor; border-radius: 2px; }
   .audio-eq.playing i:nth-child(1) { animation: eqBar 0.55s ease-in-out infinite alternate; }
   .audio-eq.playing i:nth-child(2) { animation: eqBar 0.42s 0.15s ease-in-out infinite alternate; }
   .audio-eq.playing i:nth-child(3) { animation: eqBar 0.60s 0.08s ease-in-out infinite alternate; }
   @keyframes eqBar { from { height: 3px; } to { height: 12px; } }
 
   /* 8. Stickers + Poster */
-  .sticker-grid {
-    display: grid; grid-template-columns: repeat(3, minmax(86px, 136px));
-    gap: 10px; justify-content: center; width: 100%;
-  }
+  .sticker-grid { display: grid; grid-template-columns: repeat(3, minmax(86px, 136px)); gap: 10px; justify-content: center; width: 100%; }
   .sticker-tile {
-    background: rgba(255,255,255,0.96); border: none; border-radius: 18px; padding: 9px;
-    display: flex; flex-direction: column; align-items: center; cursor: pointer; color: #35292d;
-    box-shadow: 0 10px 24px rgba(0,0,0,0.28); transition: transform 0.2s ease;
+    background: rgba(255,255,255,0.96); border: 1px solid rgba(246,184,208,0.45); border-radius: 20px; padding: 9px;
+    display: flex; flex-direction: column; align-items: center; cursor: pointer; color: #592d42;
+    box-shadow: 0 10px 24px rgba(218,112,154,0.14); transition: transform 0.2s ease;
   }
   .sticker-tile:active { transform: scale(0.95); }
-  .sticker-tile img { width: 100%; aspect-ratio: 1/1; object-fit: contain; }
+  .sticker-sprite {
+    width: 100%; aspect-ratio: 1 / 1; border-radius: 12px;
+    background-image: url('./assets/stickers_sheet.jpg');
+    background-size: 300% 300%;
+    background-repeat: no-repeat;
+    background-color: #fff;
+  }
   .sticker-tile span { margin-top: 4px; font-size: 11.5px; font-weight: 600; }
   .poster-section { margin-top: 24px; width: min(420px, 88vw); text-align: center; }
-  .poster-section h3 { font-size: 14.5px; color: var(--gold); letter-spacing: 2px; margin-bottom: 10px; }
-  .poster-card { width: 100%; border-radius: 16px; box-shadow: 0 18px 46px rgba(0,0,0,0.48); display: block; cursor: pointer; }
+  .poster-section h3 { font-size: 14.5px; color: #c44478; letter-spacing: 2px; margin-bottom: 10px; }
+  .poster-card { width: 100%; border-radius: 18px; border: 4px solid #fff; box-shadow: 0 18px 44px rgba(210,100,146,0.22); display: block; cursor: pointer; }
 
   /* Modals */
   .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(8,6,12,0.84);
+    position: fixed; inset: 0; background: rgba(74, 24, 48, 0.56);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     display: none; align-items: center; justify-content: center; z-index: 60; padding: 20px;
   }
   .modal-backdrop.open { display: flex; }
   .modal-box {
-    background: #fff; color: #2b2125; border-radius: 24px; padding: 20px;
-    max-width: 340px; width: 100%; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,0.48);
+    background: #fffafc; color: #472335; border-radius: 26px; padding: 20px;
+    max-width: 340px; width: 100%; text-align: center;
+    box-shadow: 0 24px 60px rgba(154, 48, 92, 0.28); border: 2px solid rgba(255,214,230,0.8);
   }
-  .modal-box img { max-width: 100%; max-height: 54vh; object-fit: contain; border-radius: 12px; }
+  .modal-box img { max-width: 100%; max-height: 54vh; object-fit: contain; border-radius: 14px; }
   .modal-box h4 { margin-top: 10px; font-size: 16.5px; }
-  .modal-box p { margin-top: 6px; font-size: 12.5px; color: #6f6166; line-height: 1.55; }
+  .modal-box p { margin-top: 6px; font-size: 12.5px; color: #84596e; line-height: 1.55; }
   .modal-actions { display: flex; gap: 10px; justify-content: center; margin-top: 14px; }
   .modal-btn { border: none; padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; }
-  .modal-btn.primary { background: linear-gradient(135deg, #ffd4c4, #f5c98a); color: #24171f; }
-  .modal-btn.ghost { background: #f2ecee; color: #54464b; }
+  .modal-btn.primary { background: linear-gradient(135deg, #ff7aa8, #ffa4bc); color: #fff; }
+  .modal-btn.ghost { background: #fcebf2; color: #8c4866; }
 
   /* Wax-seal letter modal */
   .letter-paper {
-    background: linear-gradient(160deg, #fffaf4, #f9efe5);
-    color: #3a2d2b;
-    border-radius: 22px;
-    padding: 26px 22px;
-    max-width: 340px;
-    width: 100%;
-    text-align: center;
-    box-shadow: 0 26px 65px rgba(0,0,0,0.55);
-    border: 1px solid rgba(215, 175, 140, 0.45);
+    background: linear-gradient(160deg, #fffafd, #ffedf4);
+    color: #4b2638; border-radius: 24px; padding: 26px 22px; max-width: 340px; width: 100%;
+    text-align: center; box-shadow: 0 26px 65px rgba(164, 52, 98, 0.28);
+    border: 2px solid rgba(246, 176, 204, 0.65);
   }
   .wax-seal {
     width: 48px; height: 48px; border-radius: 50%; margin: 0 auto 12px;
-    background: radial-gradient(circle at 35% 30%, #f28b9c, #c44a62);
-    color: #fff6f2; font-size: 20px; display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 6px 16px rgba(196, 74, 98, 0.35);
+    background: radial-gradient(circle at 35% 30%, #ff9ab9, #d64c7d);
+    color: #fff6f9; font-size: 20px; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 16px rgba(214, 76, 125, 0.35);
   }
-  .letter-paper h3 { font-size: 18px; margin-bottom: 10px; letter-spacing: 1.5px; }
-  .letter-paper p { font-size: 13.5px; line-height: 1.8; color: #594642; text-align: left; }
-  .letter-sign { margin-top: 12px; text-align: right !important; font-style: italic; color: #9c796c !important; font-size: 12.5px !important; }
+  .letter-paper h3 { font-size: 18px; margin-bottom: 10px; letter-spacing: 1.5px; color: #b8376b; }
+  .letter-paper p { font-size: 13.5px; line-height: 1.8; color: #673b4f; text-align: left; }
+  .letter-sign { margin-top: 12px; text-align: right !important; font-style: italic; color: #b86c8b !important; font-size: 12.5px !important; }
 
   #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 30; }
 </style>
 </head>
 <body>
 <img class="wx-thumb" src="./assets/share_cover.jpg" alt="" />
+<div class="petal-bg" aria-hidden="true">
+  <i style="left:8%;animation-duration:9s;animation-delay:0s;"></i>
+  <i style="left:22%;animation-duration:12s;animation-delay:-3s;width:9px;height:6px;"></i>
+  <i style="left:40%;animation-duration:10.5s;animation-delay:-6s;"></i>
+  <i style="left:62%;animation-duration:13s;animation-delay:-2s;width:12px;height:8px;"></i>
+  <i style="left:78%;animation-duration:9.5s;animation-delay:-5s;"></i>
+  <i style="left:91%;animation-duration:11.5s;animation-delay:-8s;width:8px;height:5px;"></i>
+</div>
 <div class="ambient-orb orb-1"></div>
 <div class="ambient-orb orb-2"></div>
 <canvas id="confettiCanvas"></canvas>
@@ -740,8 +742,9 @@ function loadUniverseImg(u) {
 // Background gentle prefetch after first paint (1 by 1 so initial screen stays instant!)
 window.addEventListener('load', () => {
   setTimeout(async () => {
+    const sp = new Image(); sp.src = './assets/stickers_sheet.jpg';
     for (const u of UNIVERSES) { await loadUniverseImg(u); }
-  }, 500);
+  }, 450);
 });
 
 // Shared Audio + Confetti
@@ -972,7 +975,7 @@ function renderMVFrame(t) {
   mvCtx.clearRect(0, 0, W, H);
   // Smooth velvet gradient base
   const g = mvCtx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, '#20162b'); g.addColorStop(0.5, '#15101d'); g.addColorStop(1, '#1c1322');
+  g.addColorStop(0, '#4f203a'); g.addColorStop(0.5, '#331628'); g.addColorStop(1, '#441d34');
   mvCtx.fillStyle = g; mvCtx.fillRect(0, 0, W, H);
 
   if (barIdx < 7) {
@@ -989,7 +992,7 @@ function renderMVFrame(t) {
       drawCoverImg(mvCtx, img, 0, 0, W, H, 1.18 + p * 0.06);
       mvCtx.restore();
     }
-    mvCtx.fillStyle = 'rgba(14, 10, 20, 0.56)';
+    mvCtx.fillStyle = 'rgba(54, 18, 38, 0.48)';
     mvCtx.fillRect(0, 0, W, H);
 
     // Top pill
@@ -1062,7 +1065,7 @@ function renderMVFrame(t) {
   } else {
     // Grand 6-Universe Polaroid Collage Finale!
     const ep = easeOutCubic(localT / 0.55);
-    mvCtx.fillStyle = '#181121'; mvCtx.fillRect(0, 0, W, H);
+    mvCtx.fillStyle = '#3c192e'; mvCtx.fillRect(0, 0, W, H);
     mvCtx.textAlign = 'center'; mvCtx.fillStyle = '#fff';
     mvCtx.font = '600 32px "PingFang SC", sans-serif';
     mvCtx.fillText('你的 6 重平行宇宙', W/2, 86);
@@ -1293,7 +1296,7 @@ pCanvas.addEventListener('touchend', () => { pointer.active = false; });
 
 function particleTick() {
   if (currentTab !== 'particles') { pRunning = false; return; }
-  pCtx.fillStyle = 'rgba(10, 7, 16, 0.28)';
+  pCtx.fillStyle = 'rgba(34, 12, 26, 0.28)';
   pCtx.fillRect(0, 0, PW, PH);
   for (let i = 0; i < particles.length; i++) {
     const p = particles[i];
@@ -1509,7 +1512,7 @@ const POLAROID_SCENES = [
     title: '京都 · 樱花午后',
     stamp: 'KYOTO SAKURA · SPRING',
     tag: '🌸 KYOTO · 樱花树下微风',
-    bg: 'radial-gradient(circle at 22% 18%, #6d3a55 0%, #2f1b2c 55%, #18101c 100%)'
+    bg: 'linear-gradient(155deg, #ffc4da 0%, #ffdce9 55%, #ffeef5 100%)'
   },
   {
     src: './assets/scenes/scene_02_snow.jpg',
@@ -1517,7 +1520,7 @@ const POLAROID_SCENES = [
     title: '北海道 · 初雪之夜',
     stamp: 'HOKKAIDO · FIRST SNOW',
     tag: '❄️ OTARU · 蓝调初雪灯火',
-    bg: 'radial-gradient(circle at 75% 15%, #2b4c78 0%, #17233a 58%, #0e1320 100%)'
+    bg: 'linear-gradient(155deg, #c3daf8 0%, #deecfd 58%, #f1f6ff 100%)'
   },
   {
     src: './assets/scenes/scene_03_beach.jpg',
@@ -1525,7 +1528,7 @@ const POLAROID_SCENES = [
     title: '镰仓 · 黄金日落海',
     stamp: 'KAMAKURA · GOLDEN SEA',
     tag: '🌊 KAMAKURA · 橘子海落日',
-    bg: 'radial-gradient(circle at 80% 15%, #8a4a35 0%, #3d2128 56%, #181018 100%)'
+    bg: 'linear-gradient(155deg, #ffd1be 0%, #ffe4d8 58%, #fff4ee 100%)'
   },
   {
     src: './assets/scenes/scene_04_paris.jpg',
@@ -1533,7 +1536,7 @@ const POLAROID_SCENES = [
     title: '巴黎 · 左岸咖啡馆',
     stamp: 'PARIS · CAFÉ TWILIGHT',
     tag: '🗼 PARIS · 暮色铁塔咖啡',
-    bg: 'radial-gradient(circle at 25% 18%, #583a6b 0%, #2a1d39 58%, #140f1e 100%)'
+    bg: 'linear-gradient(155deg, #e5c8f4 0%, #f2defa 58%, #fcf4fe 100%)'
   },
   {
     src: './assets/scenes/scene_05_ferris.jpg',
@@ -1541,7 +1544,7 @@ const POLAROID_SCENES = [
     title: '游乐园 · 星夜摩天轮',
     stamp: 'STARLIT FERRIS WHEEL',
     tag: '🎡 CARNIVAL · 星夜霓虹',
-    bg: 'radial-gradient(circle at 75% 20%, #4b2b68 0%, #1d1a3c 55%, #0e0d1d 100%)'
+    bg: 'linear-gradient(155deg, #d8c4f8 0%, #f3d5ec 58%, #fff1f8 100%)'
   },
   {
     src: './assets/scenes/scene_06_cabin.jpg',
@@ -1549,7 +1552,7 @@ const POLAROID_SCENES = [
     title: '北欧 · 森林暖炉木屋',
     stamp: 'NORDIC CABIN · COZY',
     tag: '🌲 FOREST · 壁炉木屋暖灯',
-    bg: 'radial-gradient(circle at 25% 20%, #6c4327 0%, #301f17 56%, #16100d 100%)'
+    bg: 'linear-gradient(155deg, #f6d5bc 0%, #fbe6d6 58%, #fff6ef 100%)'
   }
 ];
 
@@ -1571,7 +1574,7 @@ function getActivePolList() {
   return UNIVERSES.map(u => ({
     src: u.src, chip: u.short, title: u.title, stamp: u.en,
     tag: `✨ ${u.en}`,
-    bg: 'radial-gradient(circle at 25% 18%, #3f2447 0%, #1c1328 60%, #100b17 100%)'
+    bg: 'linear-gradient(155deg, #f9bfd7 0%, #ffdbe9 58%, #fff0f6 100%)'
   }));
 }
 
@@ -1672,7 +1675,11 @@ document.getElementById('savePolaroidBtn').addEventListener('click', () => {
 // ================= 8. LAZY STICKERS + POSTER MODAL =================
 const saveModal = document.getElementById('saveModal');
 function openSaveModal(src, title, dlName) {
-  document.getElementById('modalImg').src = src;
+  const mImg = document.getElementById('modalImg');
+  mImg.onerror = () => {
+    if (src.startsWith('./')) mImg.src = CDN_FALLBACK + src.replace('./', '');
+  };
+  mImg.src = src;
   document.getElementById('modalTitle').textContent = title;
   const dl = document.getElementById('modalDl'); dl.href = src; dl.download = dlName;
   saveModal.classList.add('open');
@@ -1682,14 +1689,19 @@ saveModal.addEventListener('click', e => { if (e.target === saveModal) saveModal
 
 function buildStickersLazy() {
   const grid = document.getElementById('stickerGrid');
+  const frag = document.createDocumentFragment();
   STICKERS.forEach((s, idx) => {
+    const row = Math.floor(idx / 3), col = idx % 3;
     const btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'sticker-tile';
-    btn.innerHTML = `<img src="${s.file}" loading="lazy" alt="${s.label}" /><span>${s.label}</span>`;
-    btn.addEventListener('click', () => openSaveModal(s.file, s.label, `sticker_0${idx + 1}.png`));
-    grid.appendChild(btn);
+    btn.innerHTML = `<div class="sticker-sprite" style="background-position:${col * 50}% ${row * 50}%"></div><span>${s.label}</span>`;
+    btn.addEventListener('click', () => openSaveModal(s.file, `${s.label}（高清透明底）`, `sticker_0${idx + 1}.png`));
+    frag.appendChild(btn);
   });
+  grid.appendChild(frag);
   const poster = document.getElementById('posterCard');
+  poster.loading = 'lazy';
+  poster.decoding = 'async';
   poster.src = './assets/06_polaroid_collage.jpg';
   poster.addEventListener('click', () => openSaveModal('./assets/06_polaroid_collage.jpg', '平行宇宙四联纪念海报', 'parallel_universe_poster.jpg'));
 }
